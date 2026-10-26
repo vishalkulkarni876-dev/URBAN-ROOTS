@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VISHAL K K SAGAR - MBA Portfolio &amp; Communication Journey</title>
+  <meta name="description" content="Official MBA Portfolio &amp; Business Communication (SB5111) showcase for VISHAL K K SAGAR, Semester 1 MBA. Featuring executive presence, assignments, leadership learnings, and curated talks.">
+  <meta property="og:title" content="VISHAL K K SAGAR - MBA Portfolio &amp; Communication Journey">
+  <meta property="og:description" content="Official MBA Portfolio &amp; Business Communication (SB5111) showcase for VISHAL K K SAGAR, Semester 1 MBA. Featuring executive presence, assignments, leadership learnings, and curated talks.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VISHAL K K SAGAR - MBA Portfolio &amp; Communication Journey">
+  <meta name="twitter:description" content="Official MBA Portfolio &amp; Business Communication (SB5111) showcase for VISHAL K K SAGAR, Semester 1 MBA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-page: #F8F7F3;
+      --text-main: #172A46;
+      --accent: #4969E8;
+      --accent-hover: #3753cf;
+      --surface-white: #FFFFFF;
+      --surface-muted: #F1EFEA;
+      --border-light: #E4E0D6;
+    }
+    html { scroll-behavior: smooth; background-color: var(--bg-page); }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+    ::selection { background: var(--accent); color: #fff; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    ul { list-style: none; }
+
+    /* ===== UTILITY CLASSES ===== */
+    .max-w-7xl { max-width: 80rem; margin-left: auto; margin-right: auto; }
+    .px-section { padding-left: 1rem; padding-right: 1rem; }
+    @media (min-width: 640px) { .px-section { padding-left: 1.5rem; padding-right: 1.5rem; } }
+    @media (min-width: 1024px) { .px-section { padding-left: 2rem; padding-right: 2rem; } }
+
+    .flex-1 { flex: 1; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border-width: 0; }
+
+    /* ===== SVG ICONS (inline) ===== */
+    .icon { width: 1em; height: 1em; display: inline-block; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .icon-sm { width: 14px; height: 14px; }
+    .icon-md { width: 16px; height: 16px; }
+    .icon-lg { width: 20px; height: 20px; }
+    .icon-xl { width: 24px; height: 24px; }
+
+    /* ===== HEADER / NAVBAR ===== */
+    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(248,247,243,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-light); transition: all 0.2s; }
+    .top-banner { background: var(--text-main); color: var(--bg-page); font-size: 0.75rem; padding: 0.375rem 1rem; }
+    .top-banner-inner { max-width: 80rem; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem; }
+    .top-banner .sep { color: #94a3b8; }
+    .top-banner .muted { color: #cbd5e1; }
+    .top-banner .verified { color: #6ee7b7; font-weight: 500; }
+
+    .main-nav-bar { max-width: 80rem; margin: 0 auto; padding: 0 1rem; height: 4.5rem; display: flex; align-items: center; justify-content: space-between; }
+    @media (min-width: 640px) { .main-nav-bar { padding: 0 1.5rem; } }
+    @media (min-width: 1024px) { .main-nav-bar { padding: 0 2rem; } }
+
+    .brand { display: flex; flex-direction: column; }
+    .brand-name { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.025em; color: var(--text-main); transition: color 0.2s; }
+    .brand:hover .brand-name { color: var(--accent); }
+    .brand-sub { font-size: 0.75rem; color: rgba(23,42,70,0.7); font-weight: 500; }
+
+    .desktop-nav { display: none; align-items: center; gap: 0.25rem; }
+    @media (min-width: 1280px) { .desktop-nav { display: flex; } }
+    .nav-link { position: relative; padding: 0.5rem 0.75rem; font-size: 0.875rem; font-weight: 500; border-radius: 0.375rem; transition: all 0.15s; color: rgba(23,42,70,0.85); }
+    .nav-link:hover { color: var(--text-main); background: rgba(228,224,214,0.4); }
+    .nav-link.active { color: var(--accent); font-weight: 600; background: rgba(73,105,232,0.08); }
+    .nav-link .badge { margin-left: 0.25rem; font-size: 0.625rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+    .nav-link .active-bar { position: absolute; bottom: 0; left: 0.75rem; right: 0.75rem; height: 2px; background: var(--accent); border-radius: 9999px; }
+
+    .nav-cta-group { display: none; align-items: center; gap: 0.75rem; }
+    @media (min-width: 768px) { .nav-cta-group { display: flex; } }
+    .btn-dark { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.375rem 0.875rem; font-size: 0.75rem; font-weight: 600; color: #fff; background: var(--text-main); border-radius: 0.375rem; transition: background 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    .btn-dark:hover { background: var(--accent); }
+
+    .hamburger { display: block; padding: 0.5rem; color: var(--text-main); border-radius: 0.375rem; transition: all 0.15s; }
+    .hamburger:hover { color: var(--accent); background: rgba(228,224,214,0.5); }
+    @media (min-width: 1280px) { .hamburger { display: none; } }
+
+    .mobile-drawer { display: none; border-top: 1px solid var(--border-light); background: var(--bg-page); padding: 0.75rem 1rem 1.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+    .mobile-drawer.open { display: block; }
+    @media (min-width: 1280px) { .mobile-drawer { display: none !important; } }
+    .mobile-nav { display: flex; flex-direction: column; gap: 0.375rem; }
+    .mobile-link { display: flex; align-items: center; justify-content: space-between; padding: 0.625rem 0.75rem; border-radius: 0.375rem; font-size: 0.875rem; font-weight: 500; color: var(--text-main); transition: background 0.15s; }
+    .mobile-link:hover { background: rgba(228,224,214,0.4); }
+    .mobile-link.active { background: rgba(73,105,232,0.1); color: var(--accent); font-weight: 600; }
+    .mobile-cta { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border-light); }
+    .mobile-cta-btn { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; padding: 0.625rem 1rem; background: var(--text-main); color: #fff; font-size: 0.75rem; font-weight: 600; border-radius: 0.375rem; }
+
+    /* ===== HERO SECTION ===== */
+    .hero { padding-top: 2rem; }
+    @media (min-width: 768px) { .hero { padding-top: 3.5rem; } }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; }
+    @media (min-width: 1024px) { .hero-grid { grid-template-columns: 7fr 5fr; gap: 3.5rem; } }
+
+    .hero-tag { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 600; color: var(--accent); letter-spacing: 0.05em; text-transform: uppercase; }
+    .hero-tag .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+    .hero h1 { font-size: 1.875rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.025em; line-height: 1.2; margin-top: 0.75rem; }
+    @media (min-width: 640px) { .hero h1 { font-size: 2.25rem; } }
+    @media (min-width: 768px) { .hero h1 { font-size: 3rem; } }
+    .hero .hero-subtitle { font-size: 0.875rem; font-weight: 600; color: #475569; margin-top: 0.5rem; }
+
+    .umbrella-card { padding: 1.5rem; background: #fff; border: 1px solid var(--border-light); border-radius: 0.75rem; box-shadow: 0 1px 2px rgba(0,0,0,0.03); margin-top: 1.5rem; }
+    .umbrella-label { display: flex; align-items: center; justify-content: space-between; font-size: 0.6875rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+    .umbrella-label .count { color: var(--accent); font-family: monospace; }
+    .umbrella-quote { font-size: 1.25rem; font-weight: 600; color: var(--text-main); line-height: 1.4; }
+    @media (min-width: 640px) { .umbrella-quote { font-size: 1.5rem; } }
+    .umbrella-note { font-size: 0.75rem; color: #64748b; margin-top: 0.5rem; }
+
+    .hero-intro { font-size: 0.875rem; color: #334155; line-height: 1.7; max-width: 42rem; margin-top: 1.5rem; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding-top: 0.5rem; margin-top: 1rem; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.25rem; font-size: 0.875rem; font-weight: 600; color: #fff; background: var(--text-main); border-radius: 0.375rem; transition: background 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-secondary { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.25rem; font-size: 0.875rem; font-weight: 600; color: var(--text-main); background: #fff; border: 1px solid var(--border-light); border-radius: 0.375rem; transition: background 0.2s; }
+    .btn-secondary:hover { background: var(--surface-muted); }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.25rem; font-size: 0.875rem; font-weight: 600; color: #475569; transition: color 0.2s; }
+    .btn-ghost:hover { color: var(--text-main); }
+
+    /* Hero portrait */
+    .portrait-wrapper { position: relative; max-width: 28rem; margin: 0 auto; }
+    @media (min-width: 1024px) { .portrait-wrapper { max-width: none; } }
+    .portrait-frame { position: relative; aspect-ratio: 4/5; border-radius: 1rem; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); border: 1px solid var(--border-light); background: #fff; }
+    .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .portrait-gradient { position: absolute; inset: 0; background: linear-gradient(to top, rgba(23,42,70,0.85), transparent 50%, transparent); }
+    .portrait-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; color: #fff; }
+    .portrait-caption .name { font-size: 1.125rem; font-weight: 700; }
+    .portrait-caption .title { font-size: 0.75rem; color: #cbd5e1; }
+    .portrait-caption .meta { display: flex; align-items: center; gap: 0.75rem; padding-top: 0.5rem; font-size: 0.6875rem; color: #94a3b8; }
+
+    .verified-tag { margin-top: 1rem; padding: 1rem; background: #fff; border: 1px solid var(--border-light); border-radius: 0.75rem; box-shadow: 0 1px 2px rgba(0,0,0,0.03); display: flex; align-items: center; justify-content: space-between; }
+    .verified-tag-left { display: flex; align-items: center; gap: 0.75rem; }
+    .verified-icon { width: 2.25rem; height: 2.25rem; border-radius: 0.5rem; background: #ecfdf5; color: #15803d; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .verified-tag .label { font-size: 0.75rem; font-weight: 700; color: var(--text-main); }
+    .verified-tag .sublabel { font-size: 0.6875rem; color: #64748b; }
+    .verified-tag .brief-link { font-size: 0.75rem; font-weight: 600; color: var(--accent); display: inline-flex; align-items: center; gap: 0.25rem; }
+    .verified-tag .brief-link:hover { text-decoration: underline; }
+
+    /* ===== SECTION SPACING ===== */
+    .section-spacer { margin-top: 4rem; }
+    @media (min-width: 768px) { .section-spacer { margin-top: 6rem; } }
+
+    .section-divider { border-top: 1px solid var(--border-light); padding-top: 3rem; }
+
+    .section-label { font-size: 0.75rem; font-weight: 700; color: var(--accent); letter-spacing: 0.05em; text-transform: uppercase; }
+    .section-title { font-size: 1.5rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.025em; margin-top: 0.25rem; }
+    @media (min-width: 640px) { .section-title { font-size: 1.875rem; } }
+    .section-desc { font-size: 0.75rem; color: #475569; margin-top: 0.5rem; max-width: 36rem; line-height: 1.6; }
+    @media (min-width: 640px) { .section-desc { font-size: 0.875rem; } }
+
+    /* ===== PILLARS GRID ===== */
+    .pillars-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2rem; }
+    @media (min-width: 768px) { .pillars-grid { grid-template-columns: repeat(3, 1fr); } }
+    .pillar-card { background: #fff; border: 1px solid var(--border-light); border-radius: 0.75rem; padding: 1.5rem; box-shadow: 0 1px 2px rgba(0,0,0,0.03); transition: all 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+    .pillar-card:hover { border-color: rgba(73,105,232,0.4); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07); }
+    .pillar-header { display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; color: #94a3b8; font-family: monospace; }
+    .pillar-header .target-icon { color: var(--accent); }
+    .pillar-title { font-size: 1.125rem; font-weight: 700; color: var(--text-main); line-height: 1.3; margin-top: 0.75rem; }
+    .pillar-subtitle { font-size: 0.75rem; font-weight: 600; color: var(--accent); margin-top: 0.25rem; }
+    .pillar-desc { font-size: 0.75rem; color: #475569; line-height: 1.6; margin-top: 0.5rem; }
+    @media (min-width: 640px) { .pillar-desc { font-size: 0.875rem; } }
+    .pillar-footer { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(228,224,214,0.6); display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; color: #64748b; }
+    .pillar-footer .check { color: #16a34a; }
+
+    /* ===== PREP VIDEO SECTION ===== */
+    .prep-card { background: #fff; border: 1px solid var(--border-light); border-radius: 0.75rem; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .prep-inner { padding: 1.5rem; }
+    @media (min-width: 768px) { .prep-inner { padding: 2rem; } }
+    .prep-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-light); }
+    .prep-tag { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+    .prep-title { font-size: 1.25rem; font-weight: 700; color: var(--text-main); margin-top: 0.25rem; }
+    .prep-subtitle { font-size: 0.75rem; color: #64748b; margin-top: 0.125rem; }
+
+    .btn-toggle { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.375rem 0.75rem; font-size: 0.75rem; font-weight: 500; color: var(--text-main); background: var(--surface-muted); border-radius: 0.375rem; transition: background 0.15s; }
+    .btn-toggle:hover { background: var(--border-light); }
+
+    .prep-body { display: grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: center; margin-top: 1.5rem; }
+    @media (min-width: 1024px) { .prep-body { grid-template-columns: 7fr 5fr; } }
+
+    .prep-screen { background: var(--text-main); border-radius: 0.5rem; overflow: hidden; position: relative; aspect-ratio: 16/9; display: flex; flex-direction: column; justify-content: space-between; padding: 1.5rem; color: #fff; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1); }
+    .prep-screen-top { display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; color: #94a3b8; }
+    .prep-screen-top .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .prep-screen-top .status-dot.playing { background: #34d399; animation: pulse 2s infinite; }
+    .prep-screen-top .status-dot.paused { background: #fbbf24; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    .prep-screen-center { text-align: center; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem 0; }
+    .prep-screen-badge { display: inline-block; padding: 0.25rem 0.625rem; background: rgba(255,255,255,0.1); border-radius: 0.25rem; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.025em; color: #93c5fd; margin-bottom: 0.5rem; }
+    .prep-screen-text { font-size: 1rem; font-weight: 500; line-height: 1.6; max-width: 28rem; color: #e2e8f0; font-style: italic; }
+    @media (min-width: 640px) { .prep-screen-text { font-size: 1.125rem; } }
+    .prep-screen-author { font-size: 0.75rem; color: #94a3b8; margin-top: 0.5rem; }
+
+    .prep-screen-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 0.5rem; border-top: 1px solid rgba(255,255,255,0.1); }
+    .btn-play { display: flex; align-items: center; gap: 0.375rem; padding: 0.375rem 0.75rem; background: var(--accent); color: #fff; font-size: 0.75rem; font-weight: 600; border-radius: 0.375rem; transition: background 0.15s; }
+    .btn-play:hover { background: var(--accent-hover); }
+    .btn-reset { padding: 0.375rem; color: #94a3b8; transition: color 0.15s; }
+    .btn-reset:hover { color: #fff; }
+
+    .prep-steps { display: flex; flex-direction: column; gap: 0.75rem; }
+    .prep-steps-label { font-size: 0.75rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+    .prep-step-btn { width: 100%; text-align: left; padding: 0.875rem; border-radius: 0.5rem; border: 1px solid var(--border-light); background: #fff; transition: all 0.15s; }
+    .prep-step-btn:hover { background: var(--bg-page); }
+    .prep-step-btn.active { border-color: var(--accent); background: rgba(73,105,232,0.05); box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .prep-step-header { display: flex; align-items: center; justify-content: space-between; }
+    .prep-step-name { font-size: 0.75rem; font-weight: 700; color: var(--text-main); }
+    .prep-step-time { font-size: 0.625rem; color: #94a3b8; font-family: monospace; }
+    .prep-step-text { font-size: 0.75rem; color: #475569; margin-top: 0.25rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    .prep-footer { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; color: #64748b; }
+    .prep-footer .check-text { display: flex; align-items: center; gap: 0.5rem; }
+    .prep-footer .check-icon { color: #16a34a; }
+    .prep-footer .total { font-weight: 500; color: var(--text-main); }
+
+    /* ===== COURSEWORK DARK SECTION ===== */
+    .coursework-section { background: var(--text-main); color: #fff; border-radius: 1rem; padding: 2rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+    @media (min-width: 640px) { .coursework-section { padding: 2.5rem; } }
+    @media (min-width: 768px) { .coursework-section { padding: 3rem; } }
+    .coursework-header { display: flex; flex-direction: column; gap: 1.5rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    @media (min-width: 768px) { .coursework-header { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+    .coursework-tag { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 700; color: #93c5fd; text-transform: uppercase; letter-spacing: 0.05em; }
+    .coursework-title { font-size: 1.5rem; font-weight: 800; color: #fff; margin-top: 0.25rem; }
+    @media (min-width: 640px) { .coursework-title { font-size: 1.875rem; } }
+    .coursework-desc { font-size: 0.75rem; color: #94a3b8; margin-top: 0.5rem; max-width: 42rem; line-height: 1.6; }
+    @media (min-width: 640px) { .coursework-desc { font-size: 0.875rem; } }
+
+    .btn-accent { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.25rem; background: var(--accent); color: #fff; font-size: 0.75rem; font-weight: 600; border-radius: 0.375rem; transition: background 0.15s; box-shadow: 0 1px 2px rgba(0,0,0,0.05); flex-shrink: 0; }
+    .btn-accent:hover { background: var(--accent-hover); }
+
+    .assignments-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2rem; }
+    @media (min-width: 768px) { .assignments-grid { grid-template-columns: repeat(3, 1fr); } }
+    .assignment-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; padding: 1.25rem; transition: background 0.15s; display: flex; flex-direction: column; justify-content: space-between; }
+    .assignment-card:hover { background: rgba(255,255,255,0.1); }
+    .assignment-meta { display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; color: #93c5fd; }
+    .assignment-status { font-size: 0.6875rem; color: #34d399; font-weight: 500; display: flex; align-items: center; gap: 0.25rem; }
+    .assignment-title { font-size: 1rem; font-weight: 700; color: #fff; line-height: 1.3; margin-top: 0.75rem; }
+    .assignment-desc { font-size: 0.75rem; color: #94a3b8; margin-top: 0.25rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .assignment-reflection { margin-top: 1.25rem; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.75rem; }
+    .assignment-reflection .label { font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; margin-bottom: 0.25rem; }
+    .assignment-reflection .quote { font-style: italic; color: #e2e8f0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    /* ===== VIDEO TALKS SECTION ===== */
+    .section-header-row { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+    @media (min-width: 640px) { .section-header-row { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+    .section-more-link { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; font-weight: 600; color: var(--accent); }
+    .section-more-link:hover { color: var(--accent-hover); text-decoration: underline; }
+
+    .talks-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 768px) { .talks-grid { grid-template-columns: repeat(3, 1fr); } }
+    .talk-card { background: #fff; border: 1px solid var(--border-light); border-radius: 0.75rem; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.03); transition: all 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+    .talk-card:hover { border-color: rgba(73,105,232,0.4); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07); }
+    .talk-thumb { position: relative; aspect-ratio: 16/9; background: #f1f5f9; overflow: hidden; }
+    .talk-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .talk-duration { position: absolute; bottom: 0.5rem; right: 0.5rem; padding: 0.125rem 0.5rem; background: rgba(0,0,0,0.75); color: #fff; font-size: 0.625rem; font-family: monospace; border-radius: 0.25rem; }
+    .talk-body { padding: 1.25rem; }
+    .talk-speaker { font-size: 0.75rem; color: #64748b; font-weight: 500; }
+    .talk-title { font-size: 1rem; font-weight: 700; color: var(--text-main); line-height: 1.3; margin-top: 0.5rem; }
+    .talk-takeaway { padding-top: 0.5rem; margin-top: 0.5rem; border-top: 1px solid rgba(228,224,214,0.6); font-size: 0.75rem; color: #334155; font-style: italic; }
+    .talk-takeaway .label { font-weight: 600; color: var(--text-main); font-style: normal; display: block; margin-bottom: 0.125rem; }
+    .talk-footer { padding: 0 1.25rem 1.25rem; }
+    .talk-link { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; font-weight: 600; color: var(--accent); }
+    .talk-link:hover { text-decoration: underline; }
+
+    /* ===== BLOG SECTION ===== */
+    .blog-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 768px) { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
+    .blog-card { background: #fff; border: 1px solid var(--border-light); border-radius: 0.75rem; padding: 1.5rem; box-shadow: 0 1px 2px rgba(0,0,0,0.03); transition: all 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+    .blog-card:hover { border-color: rgba(73,105,232,0.4); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07); }
+    .blog-meta { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: #64748b; flex-wrap: wrap; }
+    .blog-meta .cat { font-weight: 600; color: var(--accent); }
+    .blog-title { font-size: 1.125rem; font-weight: 700; color: var(--text-main); line-height: 1.3; margin-top: 0.75rem; }
+    .blog-title:hover { color: var(--accent); }
+    .blog-excerpt { font-size: 0.75rem; color: #475569; line-height: 1.6; margin-top: 0.5rem; }
+    @media (min-width: 640px) { .blog-excerpt { font-size: 0.875rem; } }
+    .blog-footer { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(228,224,214,0.6); display: flex; align-items: center; justify-content: space-between; }
+    .blog-read-link { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; font-weight: 600; color: var(--accent); }
+    .blog-read-link:hover { text-decoration: underline; }
+
+    /* ===== NAVIGATION GRID ===== */
+    .nav-grid-section { background: var(--surface-muted); border: 1px solid var(--border-light); border-radius: 1rem; padding: 2rem; }
+    @media (min-width: 640px) { .nav-grid-section { padding: 2.5rem; } }
+    .nav-grid-header { text-align: center; max-width: 36rem; margin: 0 auto 2rem; }
+    .nav-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 640px) { .nav-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .nav-grid { grid-template-columns: repeat(4, 1fr); } }
+    .nav-card { background: #fff; padding: 1.25rem; border-radius: 0.75rem; border: 1px solid var(--border-light); transition: all 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.03); display: block; }
+    .nav-card:hover { border-color: var(--accent); }
+    .nav-card .audience { font-size: 0.75rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.025em; margin-bottom: 0.25rem; }
+    .nav-card h3 { font-size: 1rem; font-weight: 700; color: var(--text-main); transition: color 0.2s; }
+    .nav-card:hover h3 { color: var(--accent); }
+    .nav-card p { font-size: 0.75rem; color: #64748b; margin-top: 0.25rem; }
+
+    /* ===== FOOTER ===== */
+    .site-footer { background: var(--text-main); color: var(--bg-page); padding-top: 3.5rem; padding-bottom: 2.5rem; border-top: 1px solid var(--text-main); margin-top: auto; }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
+    .footer-brand .name { font-size: 1.25rem; font-weight: 700; color: #fff; letter-spacing: -0.025em; }
+    .footer-brand .sub { font-size: 0.75rem; color: #94a3b8; font-weight: 500; }
+    .footer-quote { font-size: 0.875rem; color: #94a3b8; max-width: 28rem; line-height: 1.6; margin-top: 1rem; }
+    .footer-mh { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: #94a3b8; margin-top: 0.5rem; }
+    .footer-mh .label { font-weight: 600; color: #fff; }
+    .footer-contact { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.75rem; flex-wrap: wrap; }
+    .footer-contact a { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.375rem 0.75rem; font-size: 0.75rem; font-weight: 500; color: #e2e8f0; background: rgba(255,255,255,0.1); border-radius: 0.375rem; transition: background 0.15s; }
+    .footer-contact a:hover { background: rgba(255,255,255,0.2); }
+
+    .footer-col h3 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; margin-bottom: 0.75rem; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-col a { font-size: 0.75rem; color: #94a3b8; transition: color 0.15s; }
+    .footer-col a:hover { color: #fff; }
+    .footer-col .highlight { color: #93c5fd; font-weight: 600; }
+
+    .footer-privacy { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.6875rem; color: #94a3b8; }
+    .footer-privacy .shield { color: #34d399; flex-shrink: 0; margin-top: 2px; }
+
+    .footer-bottom { padding-top: 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; font-size: 0.75rem; color: #94a3b8; text-align: center; }
+    @media (min-width: 640px) { .footer-bottom { flex-direction: row; justify-content: space-between; text-align: left; } }
+    .footer-bottom-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.6875rem; }
+
+    /* ===== LINE CLAMP ===== */
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  </style>
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <!-- Top Banner -->
+    <div class="top-banner">
+      <div class="top-banner-inner">
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+          <span style="font-weight:600;letter-spacing:0.025em;">SB5111 Business Communication</span>
+          <span class="sep">·</span>
+          <span class="muted">Assignment 3 Digital Portfolio</span>
+          <span class="sep" style="display:none;">·</span>
+          <span class="muted" style="display:none;">Submission: VishalKKSagar_Assignment3</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.6875rem;color:#94a3b8;">
+          <span>Deadline: Mon, 26 Oct 2026</span>
+          <span>·</span>
+          <span class="verified">Public Submission Verified</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Nav -->
+    <div class="main-nav-bar">
+      <a href="#" class="brand" aria-label="VISHAL K K SAGAR - MBA Portfolio Home">
+        <span class="brand-name">VISHAL K K SAGAR</span>
+        <span class="brand-sub">MBA · Batch of 2026–2028 · Semester 1</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <a href="#" class="nav-link active">Home<span class="active-bar"></span></a>
+        <a href="#about" class="nav-link">About Me</a>
+        <a href="#journey" class="nav-link">MBA Journey</a>
+        <a href="#coursework" class="nav-link">Business Comm (SB5111)<span class="badge">30%</span></a>
+        <a href="#talks" class="nav-link">Talks &amp; Lectures</a>
+        <a href="#blog" class="nav-link">Blog</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#acknowledgements" class="nav-link">Acknowledgements</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-cta-group">
+        <a href="#coursework" class="btn-dark">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Assignments
+        </a>
+      </div>
+
+      <button class="hamburger" id="menuBtn" aria-expanded="false" aria-label="Open Navigation Menu">
+        <svg class="icon icon-xl" id="menuIcon" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        <svg class="icon icon-xl" id="closeIcon" viewBox="0 0 24 24" style="display:none;"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
+        <a href="#" class="mobile-link active">Home</a>
+        <a href="#about" class="mobile-link">About Me</a>
+        <a href="#journey" class="mobile-link">MBA Journey</a>
+        <a href="#coursework" class="mobile-link">Business Comm (SB5111)<span style="font-size:0.6875rem;font-weight:600;color:var(--accent);">30% Weight</span></a>
+        <a href="#talks" class="mobile-link">Talks &amp; Lectures</a>
+        <a href="#blog" class="mobile-link">Blog</a>
+        <a href="#gallery" class="mobile-link">Gallery</a>
+        <a href="#acknowledgements" class="mobile-link">Acknowledgements</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+      </nav>
+      <div class="mobile-cta">
+        <a href="#coursework" class="mobile-cta-btn">
+          Explore SB5111 Coursework
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="flex-1">
+    <div style="padding-bottom:5rem;">
+
+      <!-- ===== HERO ===== -->
+      <section class="hero px-section max-w-7xl">
+        <div class="hero-grid">
+          <!-- Left -->
+          <div>
+            <div class="hero-tag">
+              <span class="dot"></span>
+              <span>Master of Business Administration (MBA) · Batch of 2026–2028</span>
+            </div>
+            <div>
+              <h1>VISHAL K K SAGAR</h1>
+              <p class="hero-subtitle">Semester 1 MBA Portfolio · Course: SB5111 Business Communication</p>
+            </div>
+
+            <div class="umbrella-card">
+              <div class="umbrella-label">
+                <span>The Message House · Umbrella Message</span>
+                <span class="count">13 / 15 words</span>
+              </div>
+              <blockquote class="umbrella-quote">
+                &ldquo;Bridging strategic vision and audience-centred communication to lead impactful, high-trust business transformations.&rdquo;
+              </blockquote>
+              <p class="umbrella-note">An executive stance uniting quantitative managerial analysis with empathetic, high-trust stakeholder communication.</p>
+            </div>
+
+            <p class="hero-intro">
+              Welcome to my official MBA portfolio and digital communication journey. Built for
+              recruiters evaluating my professional profile, faculty assessing Assignment 3 in
+              SB5111, and peers collaborating on strategic coursework. This platform documents my
+              academic growth, leadership case studies, and classroom experiential learnings
+              across all four semesters.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#coursework" class="btn-primary">
+                Explore SB5111 Coursework
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a href="#about" class="btn-secondary">About Me (Profile)</a>
+              <a href="#journey" class="btn-ghost">4-Semester Curriculum</a>
+            </div>
+          </div>
+
+          <!-- Right: Portrait -->
+          <div>
+            <div class="portrait-wrapper">
+              <div class="portrait-frame">
+                <img src="src/assets/images/regenerated_image_1793020086810.jpg" alt="VISHAL K K SAGAR - MBA Candidate">
+                <div class="portrait-gradient"></div>
+                <div class="portrait-caption">
+                  <div class="name">VISHAL K K SAGAR</div>
+                  <p class="title">Candidate for Master of Business Administration</p>
+                  <div class="meta">
+                    <span>Batch 2026–2028</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Executive Presence &amp; Strategy</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="verified-tag">
+                <div class="verified-tag-left">
+                  <div class="verified-icon">
+                    <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  </div>
+                  <div>
+                    <span class="label">Assignment 3 Compliant</span>
+                    <span class="sublabel">GCR Public Link Verified · 7 Cs Standard</span>
+                  </div>
+                </div>
+                <a href="#" class="brief-link">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                  Brief
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== THREE PILLARS ===== -->
+      <section class="section-spacer px-section max-w-7xl">
+        <div class="section-divider">
+          <div style="max-width:42rem;margin-bottom:2rem;">
+            <span class="section-label">The Message House · Foundational Pillars</span>
+            <h2 class="section-title">Three Pillars of Professional Ethos</h2>
+            <p class="section-desc">Every message in this portfolio is substantiated by three complementary pillars of competency, linking classroom theory directly to managerial capability.</p>
+          </div>
+
+          <div class="pillars-grid">
+            <!-- Pillar 01 -->
+            <div class="pillar-card">
+              <div>
+                <div class="pillar-header">
+                  <span>PILLAR 01</span>
+                  <svg class="icon icon-md target-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                </div>
+                <h3 class="pillar-title">Strategic Analytical Rigor</h3>
+                <p class="pillar-subtitle">Data-driven decision making and structured business synthesis</p>
+                <p class="pillar-desc">Applying quantitative analysis, economic models, and disciplined strategic frameworks to dissect complex managerial ambiguity.</p>
+              </div>
+              <div class="pillar-footer">
+                <span>Reinforces Umbrella Thesis</span>
+                <svg class="icon icon-sm check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+            </div>
+
+            <!-- Pillar 02 -->
+            <div class="pillar-card">
+              <div>
+                <div class="pillar-header">
+                  <span>PILLAR 02</span>
+                  <svg class="icon icon-md target-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                </div>
+                <h3 class="pillar-title">Audience-Centred Communication</h3>
+                <p class="pillar-subtitle">Barrett&rsquo;s 5 questions, executive presence, and stakeholder alignment</p>
+                <p class="pillar-desc">Mastering rhetoric (Ethos, Pathos, Logos) and empathetic stakeholder mapping to convey complex corporate strategies with decisive clarity.</p>
+              </div>
+              <div class="pillar-footer">
+                <span>Reinforces Umbrella Thesis</span>
+                <svg class="icon icon-sm check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+            </div>
+
+            <!-- Pillar 03 -->
+            <div class="pillar-card">
+              <div>
+                <div class="pillar-header">
+                  <span>PILLAR 03</span>
+                  <svg class="icon icon-md target-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                </div>
+                <h3 class="pillar-title">Ethical &amp; Adaptive Leadership</h3>
+                <p class="pillar-subtitle">High-integrity execution with modern AI-era communicative competence</p>
+                <p class="pillar-desc">Combining human gravitas, constructive conflict navigation, and generative AI augmentation while safeguarding authentic leadership ethos.</p>
+              </div>
+              <div class="pillar-footer">
+                <span>Reinforces Umbrella Thesis</span>
+                <svg class="icon icon-sm check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PREP VIDEO ===== -->
+      <section class="section-spacer px-section max-w-7xl">
+        <div class="prep-card">
+          <div class="prep-inner">
+            <div class="prep-header">
+              <div>
+                <div class="prep-tag">
+                  <svg class="icon icon-md" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                  <span>Personal Touch · Coursework Deliverable</span>
+                </div>
+                <h3 class="prep-title">60-Second Personal Introduction (PREP Format)</h3>
+                <p class="prep-subtitle">Structured extempore framework: Point · Reason · Example · Point (Module 1 Baseline)</p>
+              </div>
+            </div>
+
+            <div class="prep-body">
+              <!-- Screen -->
+              <div class="prep-screen">
+                <div class="prep-screen-top">
+                  <span style="display:flex;align-items:center;gap:0.375rem;font-weight:500;">
+                    <span class="status-dot paused" id="prepDot"></span>
+                    <span id="prepStatus">PREP Executive Introduction</span>
+                  </span>
+                  <span style="font-size:0.6875rem;font-family:monospace;">00:45 / 01:00</span>
+                </div>
+                <div class="prep-screen-center">
+                  <div class="prep-screen-badge" id="prepBadge">Full PREP Walkthrough</div>
+                  <p class="prep-screen-text" id="prepText">&ldquo;I am VISHAL K K SAGAR, an MBA candidate focused on driving strategy through audience-centred leadership communication.&rdquo;</p>
+                  <p class="prep-screen-author">VISHAL K K SAGAR · Semester 1 MBA Candidate</p>
+                </div>
+                <div class="prep-screen-bottom">
+                  <div style="display:flex;align-items:center;gap:0.75rem;">
+                    <button class="btn-play" id="prepPlayBtn">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24" id="playIcon"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                      <svg class="icon icon-sm" viewBox="0 0 24 24" id="pauseIcon" style="display:none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                      <span id="playLabel">Play Simulation</span>
+                    </button>
+                    <button class="btn-reset" id="prepResetBtn" title="Reset">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                    </button>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.75rem;color:#94a3b8;">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                    <span style="display:none;">Executive Pacing (135 wpm)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Steps -->
+              <div class="prep-steps">
+                <div class="prep-steps-label">PREP Rhetorical Architecture</div>
+                <button class="prep-step-btn active" data-step="P1" onclick="setPrepStep('P1')">
+                  <div class="prep-step-header">
+                    <span class="prep-step-name">1. Point (Opening Thesis)</span>
+                    <span class="prep-step-time">10 sec</span>
+                  </div>
+                  <p class="prep-step-text">I am VISHAL K K SAGAR, an MBA candidate focused on driving strategy through audience-centred leadership communication.</p>
+                </button>
+                <button class="prep-step-btn" data-step="R" onclick="setPrepStep('R')">
+                  <div class="prep-step-header">
+                    <span class="prep-step-name">2. Reason (Why It Matters)</span>
+                    <span class="prep-step-time">15 sec</span>
+                  </div>
+                  <p class="prep-step-text">Modern business complexity demands leaders who can distill multifaceted operational data into credible, high-trust stakeholder action.</p>
+                </button>
+                <button class="prep-step-btn" data-step="E" onclick="setPrepStep('E')">
+                  <div class="prep-step-header">
+                    <span class="prep-step-name">3. Example (Concrete Proof)</span>
+                    <span class="prep-step-time">25 sec</span>
+                  </div>
+                  <p class="prep-step-text">In our SB5111 Steve Jobs analysis and classroom debate simulations, I led cross-functional teams to resolve conflicting priorities by anchoring every argument in Barrett&rsquo;s five audience questions.</p>
+                </button>
+                <button class="prep-step-btn" data-step="P2" onclick="setPrepStep('P2')">
+                  <div class="prep-step-header">
+                    <span class="prep-step-name">4. Point (Call to Action)</span>
+                    <span class="prep-step-time">10 sec</span>
+                  </div>
+                  <p class="prep-step-text">As I progress through my MBA journey, my goal is to equip organizations with strategic clarity, ethical gravitas, and decisive communicative execution.</p>
+                </button>
+              </div>
+            </div>
+
+            <div class="prep-footer">
+              <div class="check-text">
+                <svg class="icon icon-md check-icon" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>Strictly adheres to SB5111 Module 1 speaking guidelines: no fillers, intentional cadence, concrete examples.</span>
+              </div>
+              <span class="total">Total: 60 Seconds</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== COURSEWORK (SB5111) ===== -->
+      <section class="section-spacer px-section max-w-7xl" id="coursework">
+        <div class="coursework-section">
+          <div class="coursework-header">
+            <div>
+              <div class="coursework-tag">
+                <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span>Core Evaluation Pillar · 30% Weight</span>
+              </div>
+              <h2 class="coursework-title">Business Communication (SB5111) Portfolio</h2>
+              <p class="coursework-desc">A rigorous exploration of executive presence, rhetorical persuasion, and audience-centred strategy. Featuring all three submitted assignments, experiential activities, and authentic learnings.</p>
+            </div>
+            <a href="#coursework" class="btn-accent">
+              View Comprehensive Course Page
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <div class="assignments-grid">
+            <!-- Assignment 1 -->
+            <div class="assignment-card">
+              <div>
+                <div class="assignment-meta">
+                  <span style="font-weight:600;">Assignment 1</span>
+                  <span class="assignment-status">
+                    <svg class="icon" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Submitted
+                  </span>
+                </div>
+                <h3 class="assignment-title">Executive Baseline &amp; PREP Introduction</h3>
+                <p class="assignment-desc">A structured evaluation of personal communication strengths, nervous habit identification, and a 60-second video introduction using the PREP format.</p>
+              </div>
+              <div class="assignment-reflection">
+                <div class="label">Key Reflection Note:</div>
+                <p class="quote">&ldquo;Learned that intentional pauses project far more executive authority than frantic verbal fillers when answering unscripted prompts.&rdquo;</p>
+              </div>
+            </div>
+
+            <!-- Assignment 2 -->
+            <div class="assignment-card">
+              <div>
+                <div class="assignment-meta">
+                  <span style="font-weight:600;">Assignment 2</span>
+                  <span class="assignment-status">
+                    <svg class="icon" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Submitted
+                  </span>
+                </div>
+                <h3 class="assignment-title">Leadership Communication Analysis: The Steve Jobs Case Study</h3>
+                <p class="assignment-desc">A detailed rhetorical breakdown of Steve Jobs&rsquo; 2005 Stanford Commencement Address and the 2007 iPhone product launch.</p>
+              </div>
+              <div class="assignment-reflection">
+                <div class="label">Key Reflection Note:</div>
+                <p class="quote">&ldquo;Understood that Steve Jobs succeeded not by displaying technological complexity, but by translating technical feats into human emotional outcomes.&rdquo;</p>
+              </div>
+            </div>
+
+            <!-- Assignment 3 -->
+            <div class="assignment-card">
+              <div>
+                <div class="assignment-meta">
+                  <span style="font-weight:600;">Assignment 3</span>
+                  <span class="assignment-status">
+                    <svg class="icon" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Submitted
+                  </span>
+                </div>
+                <h3 class="assignment-title">Build Your Own Website: My MBA Portfolio and Communication Journey</h3>
+                <p class="assignment-desc">Designing, architecting, and launching a comprehensive digital portfolio embodying the 7 Cs, Message House, and transparent experiential learning reflections.</p>
+              </div>
+              <div class="assignment-reflection">
+                <div class="label">Key Reflection Note:</div>
+                <p class="quote">&ldquo;Discovered that website architecture is the ultimate test of business communication: without you in the room to explain yourself, every font, card, and sentence must stand on its own merits.&rdquo;</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== RECOMMENDED TALKS ===== -->
+      <section class="section-spacer px-section max-w-7xl" id="talks">
+        <div class="section-header-row">
+          <div>
+            <span class="section-label">Curated Leadership Insights</span>
+            <h2 class="section-title">Recommended Talks &amp; Personal Takeaways</h2>
+            <p class="section-desc">Five foundational speeches on trust, vocal presence, statistical storytelling, and authentic purpose, verified against original public sources.</p>
+          </div>
+          <a href="#talks" class="section-more-link">
+            View All 5 Talks &amp; Notes
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="talks-grid">
+          <!-- Talk 1 -->
+          <div class="talk-card">
+            <div>
+              <div class="talk-thumb">
+                <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=80" alt="How Great Leaders Inspire Action" referrerpolicy="no-referrer">
+                <div class="talk-duration">18 min</div>
+              </div>
+              <div class="talk-body">
+                <div class="talk-speaker">Simon Sinek · TEDxPugetSound</div>
+                <h3 class="talk-title">How Great Leaders Inspire Action</h3>
+                <div class="talk-takeaway">
+                  <span class="label">My Takeaway:</span>
+                  &ldquo;People do not buy what you do; they buy why you do it—inspiring leadership communicates from the inside out.&rdquo;
+                </div>
+              </div>
+            </div>
+            <div class="talk-footer">
+              <a href="https://www.ted.com/talks/simon_sinek_how_great_leaders_inspire_action" target="_blank" rel="noopener noreferrer" class="talk-link">
+                Watch on Official Source
+                <svg class="icon" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Talk 2 -->
+          <div class="talk-card">
+            <div>
+              <div class="talk-thumb">
+                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="How to Build (and Rebuild) Trust" referrerpolicy="no-referrer">
+                <div class="talk-duration">15 min</div>
+              </div>
+              <div class="talk-body">
+                <div class="talk-speaker">Frances Frei · TED2018</div>
+                <h3 class="talk-title">How to Build (and Rebuild) Trust</h3>
+                <div class="talk-takeaway">
+                  <span class="label">My Takeaway:</span>
+                  &ldquo;Trust is built upon three pillars—authenticity, rigorous logic, and genuine empathy—and crumbles if any one of the three wavers.&rdquo;
+                </div>
+              </div>
+            </div>
+            <div class="talk-footer">
+              <a href="https://www.ted.com/talks/frances_frei_how_to_build_and_rebuild_trust" target="_blank" rel="noopener noreferrer" class="talk-link">
+                Watch on Official Source
+                <svg class="icon" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Talk 3 -->
+          <div class="talk-card">
+            <div>
+              <div class="talk-thumb">
+                <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=800&q=80" alt="How to Speak So That People Want to Listen" referrerpolicy="no-referrer">
+                <div class="talk-duration">10 min</div>
+              </div>
+              <div class="talk-body">
+                <div class="talk-speaker">Julian Treasure · TEDGlobal</div>
+                <h3 class="talk-title">How to Speak So That People Want to Listen</h3>
+                <div class="talk-takeaway">
+                  <span class="label">My Takeaway:</span>
+                  &ldquo;Authentic speech rests on HAIL—Honesty, Authenticity, Integrity, and Love—supported by mastering vocal register, timbre, and purposeful silence.&rdquo;
+                </div>
+              </div>
+            </div>
+            <div class="talk-footer">
+              <a href="https://www.ted.com/talks/julian_treasure_how_to_speak_so_that_people_want_to_listen" target="_blank" rel="noopener noreferrer" class="talk-link">
+                Watch on Official Source
+                <svg class="icon" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== BLOG SECTION ===== -->
+      <section class="section-spacer px-section max-w-7xl" id="blog">
+        <div class="section-divider">
+          <div class="section-header-row">
+            <div>
+              <span class="section-label">Reflective Thinking</span>
+              <h2 class="section-title">My Blog &amp; Classroom Write-Ups</h2>
+              <p class="section-desc">Candid essays analyzing extempore anxiety during JAM, the anatomy of conflict apologies, and lessons from Steve Jobs.</p>
+            </div>
+            <a href="#blog" class="section-more-link">
+              Explore All Articles
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <div class="blog-grid">
+            <!-- Post 1 -->
+            <article class="blog-card">
+              <div>
+                <div class="blog-meta">
+                  <span class="cat">Classroom Reflection</span>
+                  <span aria-hidden="true">·</span>
+                  <span>24 October 2026</span>
+                  <span aria-hidden="true">·</span>
+                  <span>4 min read</span>
+                </div>
+                <h3 class="blog-title">My First JAM: Learning the Power of the Three-Second Pause</h3>
+                <p class="blog-excerpt">Standing before forty MBA peers with a ticking stopwatch taught me that the hardest thing in public speaking is not knowing what to say, but having the courage to pause.</p>
+              </div>
+              <div class="blog-footer">
+                <a href="#blog" class="blog-read-link">
+                  Read Full Reflection
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Post 2 -->
+            <article class="blog-card">
+              <div>
+                <div class="blog-meta">
+                  <span class="cat">Rhetoric &amp; Leadership</span>
+                  <span aria-hidden="true">·</span>
+                  <span>18 October 2026</span>
+                  <span aria-hidden="true">·</span>
+                  <span>5 min read</span>
+                </div>
+                <h3 class="blog-title">What Steve Jobs Taught Me About Audience Framing and Cognitive Ease</h3>
+                <p class="blog-excerpt">Deconstructing the 2005 Stanford Commencement Address revealed why the world&rsquo;s most celebrated tech CEO never relied on technical jargon to change the world.</p>
+              </div>
+              <div class="blog-footer">
+                <a href="#blog" class="blog-read-link">
+                  Read Full Reflection
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== AUDIENCE NAVIGATION GRID ===== -->
+      <section class="section-spacer px-section max-w-7xl">
+        <div class="nav-grid-section">
+          <div class="nav-grid-header">
+            <span class="section-label">Audience-Centred Navigation</span>
+            <h2 class="section-title" style="margin-top:0.25rem;">Explore by Stakeholder Purpose</h2>
+            <p class="section-desc" style="max-width:none;margin-top:0.5rem;">Applying Barrett&rsquo;s first question: &ldquo;Who are they and what do they need?&rdquo;</p>
+          </div>
+
+          <div class="nav-grid">
+            <a href="#about" class="nav-card">
+              <span class="audience">For Recruiters</span>
+              <h3>Candidate Profile</h3>
+              <p>150–250 word profile, competencies, and strategic consulting goals.</p>
+            </a>
+            <a href="#coursework" class="nav-card">
+              <span class="audience">For Faculty</span>
+              <h3>SB5111 Coursework</h3>
+              <p>All 5 modules, submitted assignments, power words, and activity logs.</p>
+            </a>
+            <a href="#journey" class="nav-card">
+              <span class="audience">For Classmates</span>
+              <h3>MBA Curriculum</h3>
+              <p>4-semester roadmap with active Semester 1 and future electives.</p>
+            </a>
+            <a href="#gallery" class="nav-card">
+              <span class="audience">For Family &amp; Peers</span>
+              <h3>Campus Gallery</h3>
+              <p>Visual timeline of classroom debates, campus life, and peer collaborations.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" id="contact">
+    <div class="max-w-7xl px-section">
+      <div class="footer-grid">
+        <!-- Col 1 -->
+        <div class="footer-brand">
+          <div>
+            <span class="name">VISHAL K K SAGAR</span>
+            <p class="sub">Master of Business Administration (MBA) · Batch of 2026–2028</p>
+          </div>
+          <p class="footer-quote">&ldquo;Bridging strategic vision and audience-centred communication to lead impactful, high-trust business transformations.&rdquo;</p>
+          <div class="footer-mh">
+            <span class="label">Message House:</span>
+            <span>1 Umbrella Message</span>
+            <span aria-hidden="true">·</span>
+            <span>3 Supporting Pillars</span>
+            <span aria-hidden="true">·</span>
+            <span>The 7 Cs Discipline</span>
+          </div>
+          <div class="footer-contact">
+            <a href="mailto:vishalkulkarni876@gmail.com">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              vishalkulkarni876@gmail.com
+            </a>
+            <a href="https://www.linkedin.com/in/vishalkksagar" target="_blank" rel="noopener noreferrer">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn Profile
+              <svg class="icon" style="width:12px;height:12px;color:#94a3b8;" viewBox="0 0 24 24"><path d="m7 7 9.2 9.2M17 7v10H7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="footer-col">
+          <h3>Portfolio Navigation</h3>
+          <ul>
+            <li><a href="#">Home &amp; Message House</a></li>
+            <li><a href="#about">About Me (150–250 Words)</a></li>
+            <li><a href="#journey">MBA Journey (Semesters 1–4)</a></li>
+            <li><a href="#coursework" class="highlight">Business Communication (SB5111)</a></li>
+            <li><a href="#talks">Recommended Talks &amp; Lectures</a></li>
+            <li><a href="#blog">Reflective Blog &amp; Write-ups</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="footer-col">
+          <h3>Course Compliance &amp; Privacy</h3>
+          <ul>
+            <li><a href="#gallery">Experiential Learning Gallery</a></li>
+            <li><a href="#acknowledgements">Faculty Acknowledgements</a></li>
+            <li><a href="#contact">Contact Information</a></li>
+          </ul>
+          <div class="footer-privacy">
+            <svg class="icon icon-md shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Safety Protected: In strict accordance with course guidelines, no phone numbers, home addresses, or government identification details are published on this domain.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 VISHAL K K SAGAR · SB5111 Business Communication · Semester 1 MBA.</p>
+        <div class="footer-bottom-meta">
+          <span>Audience-Centred Design</span>
+          <span aria-hidden="true">·</span>
+          <span>Aristotle &amp; Barrett Frameworks</span>
+          <span aria-hidden="true">·</span>
+          <span>GCR Submission Ready</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('mobileDrawer');
+    const menuIcon = document.getElementById('menuIcon');
+    const closeIcon = document.getElementById('closeIcon');
+    let menuOpen = false;
+
+    menuBtn.addEventListener('click', function () {
+      menuOpen = !menuOpen;
+      drawer.classList.toggle('open', menuOpen);
+      menuIcon.style.display = menuOpen ? 'none' : 'inline-block';
+      closeIcon.style.display = menuOpen ? 'inline-block' : 'none';
+      menuBtn.setAttribute('aria-expanded', menuOpen);
+      menuBtn.setAttribute('aria-label', menuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu');
+    });
+
+    // Close drawer on link click
+    drawer.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        menuOpen = false;
+        drawer.classList.remove('open');
+        menuIcon.style.display = 'inline-block';
+        closeIcon.style.display = 'none';
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // PREP video simulation
+    const prepData = {
+      P1: {
+        badge: 'Point 1: Core Stance',
+        text: '\u201cI am VISHAL K K SAGAR, an MBA candidate focused on driving strategy through audience-centred leadership communication.\u201d'
+      },
+      R: {
+        badge: 'Reason: The Justification',
+        text: '\u201cModern business complexity demands leaders who can distill multifaceted operational data into credible, high-trust stakeholder action.\u201d'
+      },
+      E: {
+        badge: 'Example: Real Evidence',
+        text: '\u201cIn our SB5111 Steve Jobs analysis and classroom debate simulations, I led cross-functional teams to resolve conflicting priorities by anchoring every argument in Barrett\u2019s five audience questions.\u201d'
+      },
+      P2: {
+        badge: 'Point 2: Forward Commitment',
+        text: '\u201cAs I progress through my MBA journey, my goal is to equip organizations with strategic clarity, ethical gravitas, and decisive communicative execution.\u201d'
+      }
+    };
+
+    let isPlaying = false;
+
+    function setPrepStep(step) {
+      const badge = document.getElementById('prepBadge');
+      const text = document.getElementById('prepText');
+      const btns = document.querySelectorAll('.prep-step-btn');
+
+      btns.forEach(function (b) { b.classList.remove('active'); });
+      document.querySelector('[data-step="' + step + '"]').classList.add('active');
+
+      badge.textContent = prepData[step].badge;
+      text.innerHTML = prepData[step].text;
+    }
+
+    document.getElementById('prepPlayBtn').addEventListener('click', function () {
+      isPlaying = !isPlaying;
+      const dot = document.getElementById('prepDot');
+      const status = document.getElementById('prepStatus');
+      const playIcn = document.getElementById('playIcon');
+      const pauseIcn = document.getElementById('pauseIcon');
+      const label = document.getElementById('playLabel');
+
+      if (isPlaying) {
+        dot.className = 'status-dot playing';
+        status.textContent = 'Delivering 60s Pitch';
+        playIcn.style.display = 'none';
+        pauseIcn.style.display = 'inline-block';
+        label.textContent = 'Pause';
+      } else {
+        dot.className = 'status-dot paused';
+        status.textContent = 'PREP Executive Introduction';
+        playIcn.style.display = 'inline-block';
+        pauseIcn.style.display = 'none';
+        label.textContent = 'Play Simulation';
+      }
+    });
+
+    document.getElementById('prepResetBtn').addEventListener('click', function () {
+      isPlaying = false;
+      document.getElementById('prepDot').className = 'status-dot paused';
+      document.getElementById('prepStatus').textContent = 'PREP Executive Introduction';
+      document.getElementById('playIcon').style.display = 'inline-block';
+      document.getElementById('pauseIcon').style.display = 'none';
+      document.getElementById('playLabel').textContent = 'Play Simulation';
+      document.getElementById('prepBadge').textContent = 'Full PREP Walkthrough';
+      document.getElementById('prepText').innerHTML = '\u201cI am VISHAL K K SAGAR, an MBA candidate focused on driving strategy through audience-centred leadership communication.\u201d';
+
+      var btns = document.querySelectorAll('.prep-step-btn');
+      btns.forEach(function (b, i) { b.classList.toggle('active', i === 0); });
+    });
+  </script>
+</body>
+</html>
