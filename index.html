@@ -778,7 +778,7 @@
 
           <div class="prep-grid">
             <div class="prep-screen" style="padding:0;overflow:hidden;">
-              <video id="prepVideoPlayer" src="public/videos/YouCut_20261220_221202464.mp4" controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:contain;background:#000;"></video>
+              <iframe id="prepVideoPlayer" src="https://www.youtube.com/embed/bmxoOe3Gy3E?rel=0" title="VISHAL K K SAGAR — Personal Introduction" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="width:100%;height:100%;border:0;background:#000;"></iframe>
             </div>
 
             <div style="display:flex;flex-direction:column;gap:0.6rem;">
@@ -2377,15 +2377,15 @@
     menuBtn.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
     mobileDrawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => mobileDrawer.classList.remove('open')));
 
-    // PREP Video Player Sync
-    const prepVideo = document.getElementById('prepVideoPlayer');
+    // PREP YouTube Player Sync
+    const prepIframe = document.getElementById('prepVideoPlayer');
     document.querySelectorAll('.prep-step-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.prep-step-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        if (prepVideo) {
-          prepVideo.currentTime = Number(btn.dataset.sec || 0);
-          prepVideo.play().catch(() => {});
+        if (prepIframe) {
+          const sec = Number(btn.dataset.sec || 0);
+          prepIframe.src = 'https://www.youtube.com/embed/bmxoOe3Gy3E?start=' + sec + '&autoplay=1&rel=0';
         }
       });
     });

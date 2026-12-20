@@ -153,7 +153,8 @@ My long-term career goal is to join a progressive strategy or management consult
   prepVideoIntro: {
     title: 'Executive PREP Introduction (60 Seconds)',
     format: 'PREP (Point · Reason · Example · Point)',
-    videoUrl: '/videos/YouCut_20261220_221202464.mp4',
+    videoUrl: 'https://www.youtube.com/embed/bmxoOe3Gy3E',
+    youtubeUrl: 'https://youtube.com/shorts/bmxoOe3Gy3E?si=u4EmLzj1eotBILcm',
     point1: 'I am VISHAL K K SAGAR, an MBA candidate focused on driving strategy through audience-centred leadership communication.',
     reason: 'Modern business complexity demands leaders who can distill multifaceted operational data into credible, high-trust stakeholder action.',
     example: 'In our SB5111 Steve Jobs analysis and classroom debate simulations, I led cross-functional teams to resolve conflicting priorities by anchoring every argument in Barrett’s five audience questions.',
