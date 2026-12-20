@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { Camera, X, Maximize2, ShieldCheck, Calendar, Filter } from 'lucide-react';
+import { Camera, X, Maximize2, ShieldCheck } from 'lucide-react';
 import { galleryData, GalleryItem } from '@/lib/portfolio-data';
 
 export default function GalleryPage() {
@@ -16,46 +16,45 @@ export default function GalleryPage() {
     : galleryData.filter((item) => item.category === selectedCategory);
 
   return (
-    <div className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
+    <div className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-10">
       {/* Header */}
-      <div className="border-b border-[#E4E0D6] pb-8 space-y-2">
-        <div className="flex items-center gap-2 text-xs font-semibold text-[#4969E8] uppercase tracking-wider">
+      <div className="border-b border-[#E5DFD3] pb-8 space-y-2">
+        <div className="flex items-center gap-2 text-[11px] font-mono font-semibold text-[#A67C37] uppercase tracking-widest">
           <Camera className="w-4 h-4" />
-          <span>Experiential Visuals · Page 7</span>
+          <span>Experiential Visual Archive</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#172A46] tracking-tight">
+        <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#14191F] tracking-tight">
           Classroom &amp; Campus Gallery
         </h1>
-        <p className="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
-          Documentary record of classroom speaking exercises, case study presentations, campus life,
-          and teamwork sessions throughout Semester 1 MBA.
+        <p className="text-sm sm:text-base text-[#47505B] max-w-2xl leading-relaxed">
+          Documentary moments from impromptu speaking labs, case presentations, campus grounds, and peer collaboration during Semester 1 MBA.
         </p>
       </div>
 
-      {/* Privacy & Copyright Protocol Banner */}
-      <div className="bg-white border border-[#E4E0D6] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-2xs">
+      {/* Privacy Notice */}
+      <div className="bg-white border border-[#E5DFD3] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-2xs">
         <div className="flex items-center gap-2.5">
-          <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-          <span className="text-slate-700">
-            Ethics &amp; Privacy: All photographs respect classmate privacy and institutional media guidelines.
+          <ShieldCheck className="w-4 h-4 text-[#1E6B52] shrink-0" />
+          <span className="text-[#47505B]">
+            Ethics &amp; Copyright: Images respect classmate privacy, institutional protocols, and licensed public photography.
           </span>
         </div>
-        <span className="font-semibold text-slate-600">
+        <span className="font-mono font-semibold text-[#16423C]">
           Curated Archive
         </span>
       </div>
 
-      {/* Category Filter Controls */}
-      <div className="flex items-center gap-1.5 p-1 bg-[#F1EFEA] border border-[#E4E0D6] rounded-lg max-w-fit overflow-x-auto">
+      {/* Filter Bar */}
+      <div className="inline-flex flex-wrap items-center gap-1.5 p-1.5 bg-[#F3EFE6] border border-[#E5DFD3] rounded-full">
         {categories.map((cat) => (
           <button
             key={cat}
             type="button"
             onClick={() => setSelectedCategory(cat)}
-            className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors ${
+            className={`px-4 py-1.5 text-xs font-semibold rounded-full transition-all ${
               selectedCategory === cat
-                ? 'bg-white text-[#172A46] font-semibold shadow-xs'
-                : 'text-slate-600 hover:text-[#172A46]'
+                ? 'bg-[#102522] text-[#FAF8F4] shadow-xs'
+                : 'text-[#47505B] hover:text-[#14191F]'
             }`}
           >
             {cat}
@@ -68,12 +67,11 @@ export default function GalleryPage() {
         {filteredItems.map((item) => (
           <div
             key={item.id}
-            className="group bg-white border border-[#E4E0D6] rounded-xl overflow-hidden shadow-xs hover:border-[#4969E8]/40 hover:shadow-md transition-all flex flex-col justify-between"
+            className="group bg-white border border-[#E5DFD3] rounded-2xl overflow-hidden shadow-xs hover:border-[#A67C37] hover:shadow-md transition-all flex flex-col justify-between"
           >
             <div>
-              {/* Image Container */}
               <div
-                className="relative aspect-4/3 bg-slate-100 overflow-hidden cursor-pointer"
+                className="relative aspect-4/3 bg-[#F3EFE6] overflow-hidden cursor-pointer"
                 onClick={() => setActiveModalItem(item)}
               >
                 <Image
@@ -81,42 +79,41 @@ export default function GalleryPage() {
                   alt={item.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 400px"
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
                   referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
-                  <div className="p-2 bg-white/90 text-[#172A46] rounded-full shadow-md">
+                <div className="absolute inset-0 bg-[#102522]/0 group-hover:bg-[#102522]/25 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <div className="p-2.5 bg-[#FAF8F4]/95 text-[#14191F] rounded-full shadow-md">
                     <Maximize2 className="w-4 h-4" />
                   </div>
                 </div>
 
-                <div className="absolute top-3 left-3 px-2 py-0.5 bg-[#172A46]/90 backdrop-blur-xs text-white text-[10px] font-medium rounded">
+                <div className="absolute top-3 left-3 px-2.5 py-0.5 bg-[#102522]/90 border border-[#D4AF6A]/40 text-[#D4AF6A] text-[10px] font-mono rounded-full">
                   {item.category}
                 </div>
               </div>
 
-              {/* Caption & Context */}
-              <div className="p-5 space-y-2">
-                <div className="flex items-center justify-between text-[11px] text-slate-500">
+              <div className="p-6 space-y-2">
+                <div className="flex items-center justify-between text-[11px] font-mono text-[#6E7782]">
                   <span>{item.context}</span>
                   <span>{item.date}</span>
                 </div>
-                <h3 className="text-base font-bold text-[#172A46] leading-snug">
+                <h3 className="font-serif text-lg font-semibold text-[#14191F] leading-snug">
                   {item.title}
                 </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-[#47505B] leading-relaxed">
                   {item.caption}
                 </p>
               </div>
             </div>
 
-            <div className="p-5 pt-0">
+            <div className="px-6 pb-5">
               <button
                 type="button"
                 onClick={() => setActiveModalItem(item)}
-                className="text-xs font-semibold text-[#4969E8] hover:underline inline-flex items-center gap-1"
+                className="text-xs font-semibold text-[#16423C] hover:text-[#A67C37] inline-flex items-center gap-1.5 transition-colors"
               >
-                <span>Enlarge Photo</span>
+                <span>Enlarge View</span>
                 <Maximize2 className="w-3 h-3" />
               </button>
             </div>
@@ -124,17 +121,17 @@ export default function GalleryPage() {
         ))}
       </div>
 
-      {/* Lightbox Enlargement Modal */}
+      {/* Lightbox Modal */}
       {activeModalItem && (
         <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#102522]/90 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setActiveModalItem(null)}
         >
           <div
-            className="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl animate-in fade-in zoom-in-95 duration-200"
+            className="bg-white border border-[#D4AF6A]/35 rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative aspect-16/10 bg-black">
+            <div className="relative aspect-16/10 bg-[#102522]">
               <Image
                 src={activeModalItem.imageUrl}
                 alt={activeModalItem.title}
@@ -145,7 +142,7 @@ export default function GalleryPage() {
               <button
                 type="button"
                 onClick={() => setActiveModalItem(null)}
-                className="absolute top-4 right-4 p-2 bg-black/60 hover:bg-black/90 text-white rounded-full transition-colors"
+                className="absolute top-4 right-4 p-2 bg-[#102522]/80 hover:bg-[#102522] text-[#FAF8F4] border border-white/20 rounded-full transition-colors"
                 aria-label="Close Enlarged View"
               >
                 <X className="w-5 h-5" />
@@ -153,17 +150,17 @@ export default function GalleryPage() {
             </div>
 
             <div className="p-6 space-y-2">
-              <div className="flex items-center gap-2 text-xs text-slate-500">
-                <span className="font-semibold text-[#4969E8]">{activeModalItem.category}</span>
+              <div className="flex items-center gap-2 text-[11px] font-mono text-[#6E7782]">
+                <span className="font-semibold text-[#A67C37] uppercase">{activeModalItem.category}</span>
                 <span>·</span>
                 <span>{activeModalItem.context}</span>
                 <span>·</span>
                 <span>{activeModalItem.date}</span>
               </div>
-              <h3 className="text-lg font-bold text-[#172A46]">
+              <h3 className="font-serif text-xl font-semibold text-[#14191F]">
                 {activeModalItem.title}
               </h3>
-              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#47505B] leading-relaxed">
                 {activeModalItem.caption}
               </p>
             </div>

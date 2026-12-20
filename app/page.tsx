@@ -4,23 +4,19 @@ import Image from 'next/image';
 import {
   ArrowRight,
   BookOpen,
-  Award,
-  Video,
-  FileText,
-  Compass,
   CheckCircle2,
   ExternalLink,
   Target,
-  Sparkles,
   Download,
+  Compass,
 } from 'lucide-react';
 import {
   personalProfile,
   assignmentsSB5111,
-  courseOverviewSB5111,
   recommendedVideosData,
   blogPostsData,
 } from '@/lib/portfolio-data';
+import { countWords } from '@/lib/rules';
 import { PrepVideoModal } from '@/components/PrepVideoModal';
 import heroPortraitImage from '@/src/assets/images/regenerated_image_1793020086810.jpg';
 
@@ -28,145 +24,179 @@ export default function HomePage() {
   const { umbrellaMessage, pillars } = personalProfile;
 
   return (
-    <div className="space-y-16 md:space-y-24 pb-20">
-      {/* Hero Section */}
-      <section className="pt-8 md:pt-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Left Column: Executive Identity & Umbrella Message */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#4969E8] tracking-wider uppercase">
-              <span className="w-2 h-2 rounded-full bg-[#4969E8]" />
-              <span>{personalProfile.programme} · {personalProfile.batch}</span>
-            </div>
-
-            <div className="space-y-3">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#172A46] tracking-tight leading-tight">
-                {personalProfile.fullName}
-              </h1>
-              <p className="text-sm sm:text-base font-semibold text-slate-600">
-                Semester 1 MBA Portfolio · Course: {personalProfile.courseCode} {personalProfile.courseName}
-              </p>
-            </div>
-
-            {/* The Umbrella Message (Message House - exactly 13 words; <= 15 words) */}
-            <div className="p-6 bg-white border border-[#E4E0D6] rounded-xl shadow-xs relative">
-              <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">
-                <span>The Message House · Umbrella Message</span>
-                <span className="text-[#4969E8] font-mono">13 / 15 words</span>
-              </div>
-              <blockquote className="text-xl sm:text-2xl font-semibold text-[#172A46] leading-snug">
-                &ldquo;{umbrellaMessage}&rdquo;
-              </blockquote>
-              <p className="text-xs text-slate-500 mt-2">
-                An executive stance uniting quantitative managerial analysis with empathetic, high-trust stakeholder communication.
-              </p>
-            </div>
-
-            {/* Concise Introduction */}
-            <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-2xl">
-              Welcome to my official MBA portfolio and digital communication journey. Built for
-              recruiters evaluating my professional profile, faculty assessing Assignment 3 in
-              SB5111, and peers collaborating on strategic coursework. This platform documents my
-              academic growth, leadership case studies, and classroom experiential learnings
-              across all four semesters.
-            </p>
-
-            {/* Quick Action CTAs */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Link
-                href="/business-communication"
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#172A46] hover:bg-[#4969E8] rounded-md transition-colors shadow-sm"
-              >
-                <span>Explore SB5111 Coursework</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[#172A46] bg-white border border-[#E4E0D6] hover:bg-[#F1EFEA] rounded-md transition-colors"
-              >
-                <span>About Me (Profile)</span>
-              </Link>
-              <Link
-                href="/journey"
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-slate-600 hover:text-[#172A46] transition-colors"
-              >
-                <span>4-Semester Curriculum</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Right Column: Professional Portrait & Credentials Card */}
-          <div className="lg:col-span-5">
-            <div className="relative mx-auto max-w-md lg:max-w-none">
-              {/* Image Frame */}
-              <div className="relative aspect-4/5 rounded-2xl overflow-hidden shadow-lg border border-[#E4E0D6] bg-white">
-                <Image
-                  src={heroPortraitImage}
-                  alt="VISHAL K K SAGAR - MBA Candidate"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 450px"
-                  className="object-cover object-top"
-                  priority
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#172A46]/85 via-transparent to-transparent" />
-                
-                {/* Overlay Caption */}
-                <div className="absolute bottom-0 inset-x-0 p-6 text-white space-y-1">
-                  <div className="text-lg font-bold">{personalProfile.fullName}</div>
-                  <p className="text-xs text-slate-200">
-                    Candidate for Master of Business Administration
-                  </p>
-                  <div className="flex items-center gap-3 pt-2 text-[11px] text-slate-300">
-                    <span>Batch 2026–2028</span>
-                    <span aria-hidden="true">·</span>
-                    <span>Executive Presence &amp; Strategy</span>
-                  </div>
-                </div>
+    <div className="pb-24">
+      {/* Editorial Hero Band */}
+      <section className="relative border-b border-[#E5DFD3] bg-editorial-grid overflow-hidden">
+        <div className="pt-10 pb-16 md:pt-16 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            {/* Left Column: Executive Identity & Message House */}
+            <div className="lg:col-span-7 space-y-7">
+              <div className="inline-flex items-center gap-3 text-[11px] font-mono font-semibold text-[#A67C37] tracking-widest uppercase">
+                <span className="h-[1px] w-8 bg-[#A67C37]" aria-hidden="true" />
+                <span>{personalProfile.programme} · {personalProfile.batch}</span>
               </div>
 
-              {/* Verified Rubric Tag */}
-              <div className="mt-4 p-4 bg-white border border-[#E4E0D6] rounded-xl shadow-xs flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold text-[#172A46] block">
-                      Assignment 3 Compliant
-                    </span>
-                    <span className="text-[11px] text-slate-500">
-                      GCR Public Link Verified · 7 Cs Standard
-                    </span>
-                  </div>
+              <div className="space-y-3">
+                <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-[#14191F] tracking-tight leading-[1.08]">
+                  {personalProfile.fullName}
+                </h1>
+                <p className="text-sm sm:text-base font-medium text-[#47505B]">
+                  Semester 1 MBA Portfolio · Course:{' '}
+                  <span className="font-mono text-[#16423C] font-semibold">
+                    {personalProfile.courseCode}
+                  </span>{' '}
+                  {personalProfile.courseName}
+                </p>
+              </div>
+
+              {/* Message House Architectural Callout */}
+              <div className="relative p-6 sm:p-7 bg-white border border-[#E5DFD3] border-l-4 border-l-[#A67C37] rounded-xl shadow-xs space-y-3">
+                <div className="flex items-center justify-between text-[10px] font-mono font-semibold text-[#6E7782] uppercase tracking-widest">
+                  <span>The Message House · Umbrella Thesis</span>
+                  <span className="px-2 py-0.5 rounded-full bg-[#F6EFE2] text-[#8A6427] border border-[#E3D4B4]">
+                    {countWords(umbrellaMessage)} / 15 words
+                  </span>
                 </div>
+                <blockquote className="font-serif italic text-xl sm:text-2xl md:text-[26px] font-medium text-[#14191F] leading-snug">
+                  &ldquo;{umbrellaMessage}&rdquo;
+                </blockquote>
+                <p className="text-xs text-[#6E7782] leading-relaxed">
+                  An executive stance uniting quantitative managerial rigor with empathetic, high-trust stakeholder communication.
+                </p>
+              </div>
+
+              {/* Concise Editorial Intro */}
+              <p className="text-sm sm:text-base text-[#47505B] leading-relaxed max-w-2xl">
+                Welcome to my official MBA portfolio and digital communication journey. Crafted for
+                recruiters evaluating my strategic candidacy, faculty assessing Assignment 3 in
+                SB5111, and peers collaborating on executive coursework across all four semesters.
+              </p>
+
+              {/* Action CTAs */}
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
-                  href="/assets/aistudio/Assignment3_Build_Your_Own_Website.docx_2897e707.pdf"
-                  target="_blank"
-                  className="text-xs font-semibold text-[#4969E8] hover:underline flex items-center gap-1"
+                  href="/business-communication"
+                  className="inline-flex items-center gap-2 px-6 py-3 text-xs sm:text-sm font-semibold text-[#FAF8F4] bg-[#16423C] hover:bg-[#1E564E] rounded-full transition-all shadow-sm"
                 >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Brief</span>
+                  <span>Explore SB5111 Portfolio</span>
+                  <ArrowRight className="w-4 h-4 text-[#D4AF6A]" />
+                </Link>
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-2 px-6 py-3 text-xs sm:text-sm font-semibold text-[#14191F] bg-white border border-[#E5DFD3] hover:border-[#A67C37] hover:bg-[#F3EFE6]/50 rounded-full transition-all"
+                >
+                  <span>Executive Profile</span>
+                </Link>
+                <Link
+                  href="/journey"
+                  className="inline-flex items-center gap-1.5 px-4 py-3 text-xs sm:text-sm font-semibold text-[#47505B] hover:text-[#16423C] transition-colors"
+                >
+                  <Compass className="w-4 h-4 text-[#A67C37]" />
+                  <span>4-Semester Roadmap</span>
                 </Link>
               </div>
             </div>
+
+            {/* Right Column: Editorial Framed Portrait */}
+            <div className="lg:col-span-5">
+              <div className="relative mx-auto max-w-md lg:max-w-none">
+                {/* Decorative offset accent frame */}
+                <div
+                  className="hidden sm:block absolute -inset-3 translate-x-2 translate-y-2 rounded-2xl border border-[#D4AF6A]/45 pointer-events-none"
+                  aria-hidden="true"
+                />
+
+                <div className="relative aspect-4/5 rounded-2xl overflow-hidden shadow-lg border border-[#E5DFD3] bg-[#F3EFE6]">
+                  <Image
+                    src={heroPortraitImage}
+                    alt="VISHAL K K SAGAR — MBA Candidate"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 450px"
+                    className="object-cover object-top scale-[1.06]"
+                    priority
+                    referrerPolicy="no-referrer"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#102522]/90 via-[#102522]/20 to-transparent" />
+
+                  <div className="absolute bottom-0 inset-x-0 p-6 sm:p-7 text-[#FAF8F4] space-y-1.5">
+                    <span className="inline-block font-mono text-[10px] uppercase tracking-widest text-[#D4AF6A]">
+                      MBA Candidate · Semester 1
+                    </span>
+                    <div className="font-serif text-2xl font-semibold tracking-tight">
+                      {personalProfile.fullName}
+                    </div>
+                    <div className="flex items-center gap-2.5 pt-1 text-[11px] text-[#C7D5D1]">
+                      <span>Batch 2026–2028</span>
+                      <span aria-hidden="true" className="text-[#D4AF6A]">·</span>
+                      <span>Strategy &amp; Executive Communication</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Verified Brief Plaque */}
+                <div className="relative mt-4 p-4 bg-white border border-[#E5DFD3] rounded-xl shadow-xs flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-lg bg-[#EBF5F0] text-[#16423C] border border-[#C6E2D6] flex items-center justify-center shrink-0">
+                      <CheckCircle2 className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <span className="text-xs font-bold text-[#14191F] block">
+                        Assignment 3 Verified
+                      </span>
+                      <span className="text-[11px] text-[#6E7782]">
+                        GCR Public Submission · 7 Cs Standard
+                      </span>
+                    </div>
+                  </div>
+                  <Link
+                    href="/assets/aistudio/Assignment3_Build_Your_Own_Website.docx_2897e707.pdf"
+                    target="_blank"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F6EFE2] hover:bg-[#EDE1C8] text-[#8A6427] text-xs font-semibold transition-colors shrink-0"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Brief PDF</span>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Executive Key Metrics Strip */}
+          <div className="mt-14 pt-8 border-t border-[#E5DFD3] grid grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { value: '07', label: 'Semester 1 Courses', sub: 'Core MBA Foundations' },
+              { value: '05', label: 'SB5111 Modules', sub: 'Leadership to AI Era' },
+              { value: '03', label: 'Submitted Assignments', sub: '100% Rubric Coverage' },
+              { value: '04', label: 'Semesters Mapped', sub: '2026–2028 Curriculum' },
+            ].map((stat) => (
+              <div key={stat.label} className="flex items-baseline gap-3.5">
+                <span className="font-serif text-3xl sm:text-4xl font-semibold text-[#16423C]">
+                  {stat.value}
+                </span>
+                <div>
+                  <span className="text-xs font-bold text-[#14191F] block">{stat.label}</span>
+                  <span className="text-[11px] text-[#6E7782]">{stat.sub}</span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* The Three Supporting Pillars (Message House Architecture) */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="border-t border-[#E4E0D6] pt-12">
-          <div className="max-w-2xl mb-8">
-            <span className="text-xs font-bold text-[#4969E8] tracking-wider uppercase">
-              The Message House · Foundational Pillars
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#172A46] mt-1 tracking-tight">
-              Three Pillars of Professional Ethos
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-2">
-              Every message in this portfolio is substantiated by three complementary pillars of
-              competency, linking classroom theory directly to managerial capability.
+      <div className="space-y-20 md:space-y-28 pt-16 md:pt-24">
+        {/* Three Supporting Pillars */}
+        <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div className="max-w-2xl">
+              <span className="text-[11px] font-mono font-semibold text-[#A67C37] tracking-widest uppercase">
+                The Message House · Architectural Pillars
+              </span>
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#14191F] mt-1.5 tracking-tight">
+                Three Pillars of Professional Ethos
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-[#47505B] max-w-md leading-relaxed">
+              Every narrative in this portfolio rests on three mutually reinforcing pillars connecting classroom theory directly to executive capability.
             </p>
           </div>
 
@@ -174,324 +204,316 @@ export default function HomePage() {
             {pillars.map((pillar, idx) => (
               <div
                 key={idx}
-                className="bg-white border border-[#E4E0D6] rounded-xl p-6 shadow-xs hover:border-[#4969E8]/40 hover:shadow-md transition-all flex flex-col justify-between"
+                className="group bg-white border border-[#E5DFD3] rounded-2xl p-7 shadow-xs hover:border-[#A67C37] hover:shadow-md transition-all flex flex-col justify-between"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs text-slate-400 font-mono">
-                    <span>PILLAR 0{idx + 1}</span>
-                    <Target className="w-4 h-4 text-[#4969E8]" />
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="font-serif text-3xl font-semibold text-[#A67C37]/80">
+                      0{idx + 1}
+                    </span>
+                    <div className="w-8 h-8 rounded-full bg-[#F6EFE2] text-[#16423C] flex items-center justify-center group-hover:bg-[#16423C] group-hover:text-[#D4AF6A] transition-colors">
+                      <Target className="w-4 h-4" />
+                    </div>
                   </div>
-                  <h3 className="text-lg font-bold text-[#172A46] leading-snug">
+                  <h3 className="font-serif text-xl font-semibold text-[#14191F] leading-snug">
                     {pillar.title}
                   </h3>
-                  <p className="text-xs font-semibold text-[#4969E8]">
+                  <p className="text-xs font-semibold text-[#16423C] tracking-wide">
                     {pillar.subtitle}
                   </p>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-1">
+                  <p className="text-xs sm:text-sm text-[#47505B] leading-relaxed">
                     {pillar.description}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#E4E0D6]/60 flex items-center justify-between text-xs text-slate-500">
-                  <span>Reinforces Umbrella Thesis</span>
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <div className="mt-7 pt-4 border-t border-[#E5DFD3] flex items-center justify-between text-[11px] font-mono text-[#6E7782]">
+                  <span>Supports Umbrella Thesis</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#1E6B52]" />
                 </div>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 60-Second Video Introduction (PREP Format) */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <PrepVideoModal />
-      </section>
+        {/* 60-Second PREP Studio */}
+        <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <PrepVideoModal />
+        </section>
 
-      {/* Coursework & Assignment Highlights (SB5111 Focus) */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="bg-[#172A46] text-white rounded-2xl p-8 sm:p-10 md:p-12 shadow-md">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/10">
-            <div>
-              <div className="flex items-center gap-2 text-xs font-bold text-blue-300 uppercase tracking-wider">
-                <BookOpen className="w-4 h-4" />
-                <span>Core Evaluation Pillar · 30% Weight</span>
+        {/* SB5111 Flagship Monograph Band */}
+        <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <div className="bg-[#102522] text-[#FAF8F4] rounded-3xl p-8 sm:p-10 md:p-14 border border-[#D4AF6A]/25 shadow-lg">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/12">
+              <div className="space-y-2">
+                <div className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold text-[#D4AF6A] uppercase tracking-widest">
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>Flagship Coursework · 30% Evaluation Weight</span>
+                </div>
+                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#FAF8F4] tracking-tight">
+                  Business Communication (SB5111)
+                </h2>
+                <p className="text-xs sm:text-sm text-[#C7D5D1] max-w-2xl leading-relaxed">
+                  A disciplined showcase of executive presence, rhetorical persuasion, and audience-centred strategy—documenting all three submitted assignments and experiential learnings.
+                </p>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
-                Business Communication (SB5111) Portfolio
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-300 mt-2 max-w-2xl leading-relaxed">
-                A rigorous exploration of executive presence, rhetorical persuasion, and audience-centred
-                strategy. Featuring all three submitted assignments, experiential activities, and authentic learnings.
-              </p>
+
+              <Link
+                href="/business-communication"
+                className="inline-flex items-center gap-2 px-5 py-3 bg-[#D4AF6A] hover:bg-[#c39b54] text-[#102522] text-xs font-bold rounded-full transition-colors shrink-0 shadow-sm"
+              >
+                <span>Open Full Course Dossier</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
 
-            <Link
-              href="/business-communication"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#4969E8] hover:bg-[#3753cf] text-white text-xs font-semibold rounded-md transition-colors shrink-0 shadow-sm"
-            >
-              <span>View Comprehensive Course Page</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          {/* Assignments Preview Grid */}
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {assignmentsSB5111.map((item, idx) => (
-              <div
-                key={idx}
-                className="bg-white/5 border border-white/10 rounded-xl p-5 hover:bg-white/10 transition-colors flex flex-col justify-between"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs text-blue-300">
-                    <span className="font-semibold">{item.number}</span>
-                    <span className="text-[11px] text-emerald-400 font-medium flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3" />
-                      {item.status}
-                    </span>
-                  </div>
-                  <h3 className="text-base font-bold text-white leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-slate-300 line-clamp-2">
-                    {item.description}
-                  </p>
-                </div>
-
-                <div className="mt-5 pt-3 border-t border-white/10 text-xs">
-                  <span className="text-[10px] uppercase tracking-wider text-slate-400 block mb-1">
-                    Key Reflection Note:
-                  </span>
-                  <p className="text-xs text-slate-200 italic line-clamp-2">
-                    &ldquo;{item.learningNote}&rdquo;
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Recommended Talks & Reflections Preview */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <span className="text-xs font-bold text-[#4969E8] tracking-wider uppercase">
-              Curated Leadership Insights
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#172A46] mt-1 tracking-tight">
-              Recommended Talks &amp; Personal Takeaways
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-xl">
-              Five foundational speeches on trust, vocal presence, statistical storytelling, and authentic purpose, verified against original public sources.
-            </p>
-          </div>
-
-          <Link
-            href="/videos"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4969E8] hover:text-[#3753cf] hover:underline"
-          >
-            <span>View All 5 Talks &amp; Notes</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {recommendedVideosData.slice(0, 3).map((video) => (
-            <div
-              key={video.id}
-              className="bg-white border border-[#E4E0D6] rounded-xl overflow-hidden shadow-xs hover:border-[#4969E8]/40 hover:shadow-md transition-all flex flex-col justify-between"
-            >
-              <div>
-                <div className="relative aspect-video bg-slate-100">
-                  <Image
-                    src={video.imageUrl}
-                    alt={video.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 360px"
-                    className="object-cover"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute bottom-2 right-2 px-2 py-0.5 bg-black/75 text-white text-[10px] font-mono rounded">
-                    {video.duration}
-                  </div>
-                </div>
-
-                <div className="p-5 space-y-2">
-                  <div className="text-xs text-slate-500 font-medium">
-                    {video.speaker} · {video.event}
-                  </div>
-                  <h3 className="text-base font-bold text-[#172A46] leading-snug">
-                    {video.title}
-                  </h3>
-                  <div className="pt-2 text-xs text-slate-700 italic border-t border-[#E4E0D6]/60">
-                    <span className="font-semibold text-[#172A46] not-italic block mb-0.5">
-                      My Takeaway:
-                    </span>
-                    &ldquo;{video.oneLineTakeaway}&rdquo;
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-5 pt-0">
-                <a
-                  href={video.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4969E8] hover:underline"
+            <div className="mt-9 grid grid-cols-1 md:grid-cols-3 gap-6">
+              {assignmentsSB5111.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="bg-[#17332F] border border-white/10 hover:border-[#D4AF6A]/45 rounded-2xl p-6 transition-all flex flex-col justify-between"
                 >
-                  <span>Watch on Official Source</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-mono font-semibold text-[#D4AF6A]">{item.number}</span>
+                      <span className="text-[11px] text-[#7CD4B2] font-medium inline-flex items-center gap-1">
+                        <CheckCircle2 className="w-3 h-3" />
+                        {item.status}
+                      </span>
+                    </div>
+                    <h3 className="font-serif text-lg font-semibold text-[#FAF8F4] leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-[#C7D5D1] leading-relaxed line-clamp-3">
+                      {item.description}
+                    </p>
+                  </div>
 
-      {/* Reflective Write-Ups Preview */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="border-t border-[#E4E0D6] pt-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                  <div className="mt-6 pt-4 border-t border-white/10 text-xs">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#A8BDB8] block mb-1.5">
+                      Key Reflection
+                    </span>
+                    <p className="text-xs text-[#FAF8F4]/90 italic line-clamp-2 leading-relaxed">
+                      &ldquo;{item.learningNote}&rdquo;
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Curated Talks Preview */}
+        <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <span className="text-xs font-bold text-[#4969E8] tracking-wider uppercase">
-                Reflective Thinking
+              <span className="text-[11px] font-mono font-semibold text-[#A67C37] tracking-widest uppercase">
+                Curated Leadership Library
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#172A46] mt-1 tracking-tight">
-                My Blog &amp; Classroom Write-Ups
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#14191F] mt-1.5 tracking-tight">
+                Recommended Talks &amp; Takeaways
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-xl">
-                Candid essays analyzing extempore anxiety during JAM, the anatomy of conflict apologies, and lessons from Steve Jobs.
+              <p className="text-xs sm:text-sm text-[#47505B] mt-2 max-w-xl leading-relaxed">
+                Five foundational addresses on trust, vocal presence, statistical storytelling, and purpose—verified against official public archives.
               </p>
             </div>
 
             <Link
-              href="/blog"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4969E8] hover:text-[#3753cf] hover:underline"
+              href="/videos"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#16423C] hover:text-[#A67C37] transition-colors shrink-0"
             >
-              <span>Explore All Articles</span>
+              <span>View All 5 Talks</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {blogPostsData.slice(0, 2).map((post) => (
-              <article
-                key={post.id}
-                className="bg-white border border-[#E4E0D6] rounded-xl p-6 shadow-xs hover:border-[#4969E8]/40 hover:shadow-md transition-all flex flex-col justify-between"
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {recommendedVideosData.slice(0, 3).map((video) => (
+              <div
+                key={video.id}
+                className="group bg-white border border-[#E5DFD3] rounded-2xl overflow-hidden shadow-xs hover:border-[#A67C37] hover:shadow-md transition-all flex flex-col justify-between"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center gap-2 text-xs text-slate-500">
-                    <span className="font-semibold text-[#4969E8]">{post.category}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{post.date}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{post.readTime}</span>
+                <div>
+                  <div className="relative aspect-video bg-[#F3EFE6] overflow-hidden">
+                    <Image
+                      src={video.imageUrl}
+                      alt={video.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 360px"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      referrerPolicy="no-referrer"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#102522]/60 via-transparent to-transparent" />
+                    <div className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 bg-[#102522]/90 text-[#D4AF6A] text-[10px] font-mono rounded-full border border-[#D4AF6A]/30">
+                      {video.duration}
+                    </div>
                   </div>
 
-                  <h3 className="text-lg font-bold text-[#172A46] leading-snug">
-                    <Link href={`/blog/${post.slug}`} className="hover:text-[#4969E8] transition-colors">
-                      {post.title}
-                    </Link>
-                  </h3>
-
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {post.excerpt}
-                  </p>
+                  <div className="p-6 space-y-3">
+                    <div className="text-[11px] font-mono text-[#6E7782] uppercase tracking-wide">
+                      {video.speaker} · {video.event}
+                    </div>
+                    <h3 className="font-serif text-lg font-semibold text-[#14191F] leading-snug">
+                      {video.title}
+                    </h3>
+                    <div className="pt-3 text-xs text-[#47505B] italic border-t border-[#E5DFD3] leading-relaxed">
+                      <span className="font-mono text-[10px] font-semibold text-[#A67C37] uppercase not-italic block mb-1">
+                        My Takeaway
+                      </span>
+                      &ldquo;{video.oneLineTakeaway}&rdquo;
+                    </div>
+                  </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#E4E0D6]/60 flex items-center justify-between">
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4969E8] hover:underline"
+                <div className="px-6 pb-6">
+                  <a
+                    href={video.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#16423C] hover:text-[#A67C37] transition-colors"
                   >
-                    <span>Read Full Reflection</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                    <span>Watch Official Talk</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
                 </div>
-              </article>
+              </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Recruiter / Faculty Navigation Grid */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="bg-[#F1EFEA] border border-[#E4E0D6] rounded-2xl p-8 sm:p-10">
-          <div className="text-center max-w-xl mx-auto space-y-2 mb-8">
-            <span className="text-xs font-bold text-[#4969E8] tracking-wider uppercase">
-              Audience-Centred Navigation
-            </span>
-            <h2 className="text-2xl font-extrabold text-[#172A46]">
-              Explore by Stakeholder Purpose
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600">
-              Applying Barrett’s first question: &ldquo;Who are they and what do they need?&rdquo;
-            </p>
+        {/* Reflective Journal Preview */}
+        <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <div className="border-t border-[#E5DFD3] pt-16">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <span className="text-[11px] font-mono font-semibold text-[#A67C37] tracking-widest uppercase">
+                  Reflective Thinking
+                </span>
+                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#14191F] mt-1.5 tracking-tight">
+                  Executive Journal &amp; Write-Ups
+                </h2>
+                <p className="text-xs sm:text-sm text-[#47505B] mt-2 max-w-xl leading-relaxed">
+                  Candid essays examining extempore composure during JAM, the anatomy of conflict apologies, and lessons in narrative framing.
+                </p>
+              </div>
+
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#16423C] hover:text-[#A67C37] transition-colors shrink-0"
+              >
+                <span>Read All 4 Essays</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {blogPostsData.slice(0, 2).map((post) => (
+                <article
+                  key={post.id}
+                  className="bg-white border border-[#E5DFD3] rounded-2xl p-7 shadow-xs hover:border-[#A67C37] hover:shadow-md transition-all flex flex-col justify-between"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-2 text-[11px] font-mono text-[#6E7782]">
+                      <span className="font-semibold text-[#A67C37] uppercase">{post.category}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{post.date}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{post.readTime}</span>
+                    </div>
+
+                    <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#14191F] leading-snug">
+                      <Link href={`/blog/${post.slug}`} className="hover:text-[#16423C] transition-colors">
+                        {post.title}
+                      </Link>
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-[#47505B] leading-relaxed">
+                      {post.excerpt}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 pt-4 border-t border-[#E5DFD3] flex items-center justify-between">
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#16423C] hover:text-[#A67C37] transition-colors"
+                    >
+                      <span>Read Full Essay</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
+        </section>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Link
-              href="/about"
-              className="bg-white p-5 rounded-xl border border-[#E4E0D6] hover:border-[#4969E8] transition-all shadow-xs group"
-            >
-              <span className="text-xs font-bold text-[#4969E8] uppercase tracking-wide block mb-1">
-                For Recruiters
+        {/* Audience-Centred Stakeholder Directory */}
+        <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <div className="bg-[#F3EFE6] border border-[#E5DFD3] rounded-3xl p-8 sm:p-12">
+            <div className="text-center max-w-xl mx-auto space-y-2 mb-10">
+              <span className="text-[11px] font-mono font-semibold text-[#A67C37] tracking-widest uppercase">
+                Audience-Centred Navigation
               </span>
-              <h3 className="text-base font-bold text-[#172A46] group-hover:text-[#4969E8] transition-colors">
-                Candidate Profile
-              </h3>
-              <p className="text-xs text-slate-500 mt-1">
-                150–250 word profile, competencies, and strategic consulting goals.
+              <h2 className="font-serif text-3xl font-semibold text-[#14191F]">
+                Explore by Stakeholder Purpose
+              </h2>
+              <p className="text-xs sm:text-sm text-[#47505B]">
+                Applying Barrett’s foundational question: &ldquo;Who are they and what do they need?&rdquo;
               </p>
-            </Link>
+            </div>
 
-            <Link
-              href="/business-communication"
-              className="bg-white p-5 rounded-xl border border-[#E4E0D6] hover:border-[#4969E8] transition-all shadow-xs group"
-            >
-              <span className="text-xs font-bold text-[#4969E8] uppercase tracking-wide block mb-1">
-                For Faculty
-              </span>
-              <h3 className="text-base font-bold text-[#172A46] group-hover:text-[#4969E8] transition-colors">
-                SB5111 Coursework
-              </h3>
-              <p className="text-xs text-slate-500 mt-1">
-                All 5 modules, submitted assignments, power words, and activity logs.
-              </p>
-            </Link>
-
-            <Link
-              href="/journey"
-              className="bg-white p-5 rounded-xl border border-[#E4E0D6] hover:border-[#4969E8] transition-all shadow-xs group"
-            >
-              <span className="text-xs font-bold text-[#4969E8] uppercase tracking-wide block mb-1">
-                For Classmates
-              </span>
-              <h3 className="text-base font-bold text-[#172A46] group-hover:text-[#4969E8] transition-colors">
-                MBA Curriculum
-              </h3>
-              <p className="text-xs text-slate-500 mt-1">
-                4-semester roadmap with active Semester 1 and future electives.
-              </p>
-            </Link>
-
-            <Link
-              href="/gallery"
-              className="bg-white p-5 rounded-xl border border-[#E4E0D6] hover:border-[#4969E8] transition-all shadow-xs group"
-            >
-              <span className="text-xs font-bold text-[#4969E8] uppercase tracking-wide block mb-1">
-                For Family &amp; Peers
-              </span>
-              <h3 className="text-base font-bold text-[#172A46] group-hover:text-[#4969E8] transition-colors">
-                Campus Gallery
-              </h3>
-              <p className="text-xs text-slate-500 mt-1">
-                Visual timeline of classroom debates, campus life, and peer collaborations.
-              </p>
-            </Link>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {[
+                {
+                  href: '/about',
+                  audience: '01 · For Recruiters',
+                  title: 'Candidate Dossier',
+                  desc: '150–250 word executive profile, core competencies, and consulting goals.',
+                },
+                {
+                  href: '/business-communication',
+                  audience: '02 · For Faculty',
+                  title: 'SB5111 Coursework',
+                  desc: 'All 5 modules, submitted assignments, power words, and activity logs.',
+                },
+                {
+                  href: '/journey',
+                  audience: '03 · For Classmates',
+                  title: 'MBA Curriculum',
+                  desc: '4-semester roadmap detailing active Semester 1 and future electives.',
+                },
+                {
+                  href: '/gallery',
+                  audience: '04 · For Peers & Family',
+                  title: 'Campus Gallery',
+                  desc: 'Curated documentary timeline of classroom debates and campus life.',
+                },
+              ].map((card) => (
+                <Link
+                  key={card.href}
+                  href={card.href}
+                  className="bg-white p-6 rounded-2xl border border-[#E5DFD3] hover:border-[#16423C] transition-all shadow-xs group flex flex-col justify-between"
+                >
+                  <div>
+                    <span className="text-[10px] font-mono font-semibold text-[#A67C37] uppercase tracking-widest block mb-2">
+                      {card.audience}
+                    </span>
+                    <h3 className="font-serif text-lg font-semibold text-[#14191F] group-hover:text-[#16423C] transition-colors">
+                      {card.title}
+                    </h3>
+                    <p className="text-xs text-[#6E7782] mt-1.5 leading-relaxed">
+                      {card.desc}
+                    </p>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-[#E5DFD3]/70 flex items-center justify-between text-xs font-semibold text-[#16423C]">
+                    <span>Open Section</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#A67C37] group-hover:translate-x-0.5 transition-transform" />
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, Calendar, Clock, BookOpen, CheckCircle2, Share2, Linkedin } from 'lucide-react';
+import { ArrowLeft, Calendar, Clock, CheckCircle2 } from 'lucide-react';
 import { blogPostsData, personalProfile } from '@/lib/portfolio-data';
 
 interface PageProps {
@@ -23,80 +23,79 @@ export default async function BlogPostPage({ params }: PageProps) {
   }
 
   return (
-    <article className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-10">
-      {/* Back Link */}
+    <article className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto space-y-10">
       <div>
         <Link
           href="/blog"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4969E8] hover:text-[#3753cf] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#16423C] hover:text-[#A67C37] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to All Write-Ups</span>
+          <span>Back to All Essays</span>
         </Link>
       </div>
 
-      {/* Article Header */}
-      <header className="border-b border-[#E4E0D6] pb-8 space-y-4">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-          <span className="font-semibold text-[#4969E8] uppercase tracking-wider">
+      {/* Article Masthead */}
+      <header className="border-b border-[#E5DFD3] pb-8 space-y-4">
+        <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#6E7782]">
+          <span className="font-semibold text-[#A67C37] uppercase tracking-widest">
             {post.category}
           </span>
           <span aria-hidden="true">·</span>
-          <span className="flex items-center gap-1">
-            <Calendar className="w-3 h-3 text-slate-400" />
+          <span className="inline-flex items-center gap-1">
+            <Calendar className="w-3 h-3 text-[#A67C37]" />
             <span>{post.date}</span>
           </span>
           <span aria-hidden="true">·</span>
-          <span className="flex items-center gap-1">
-            <Clock className="w-3 h-3 text-slate-400" />
+          <span className="inline-flex items-center gap-1">
+            <Clock className="w-3 h-3 text-[#A67C37]" />
             <span>{post.readTime}</span>
           </span>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#172A46] tracking-tight leading-tight">
+        <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-[#14191F] tracking-tight leading-[1.12]">
           {post.title}
         </h1>
 
-        <p className="text-base sm:text-lg text-slate-600 font-medium leading-relaxed italic">
+        <p className="font-serif italic text-base sm:text-lg text-[#47505B] leading-relaxed">
           {post.excerpt}
         </p>
 
-        <div className="pt-2 flex items-center justify-between text-xs text-slate-500 border-t border-[#E4E0D6]/60">
+        <div className="pt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#6E7782] border-t border-[#E5DFD3]/70">
           <span>By {personalProfile.fullName} · Semester 1 MBA</span>
-          <span>Course: SB5111 Business Communication</span>
+          <span>SB5111 Business Communication</span>
         </div>
       </header>
 
-      {/* Key Takeaways Callout */}
-      <div className="p-6 bg-[#F8F7F3] border border-[#E4E0D6] rounded-xl space-y-3">
-        <div className="flex items-center gap-2 text-xs font-bold text-[#172A46] uppercase tracking-wider">
-          <CheckCircle2 className="w-4 h-4 text-[#4969E8]" />
-          <span>Core Takeaways for Future Leaders</span>
+      {/* Core Takeaways Callout */}
+      <div className="p-6 bg-[#F3EFE6] border border-[#E5DFD3] border-l-4 border-l-[#A67C37] rounded-2xl space-y-3">
+        <div className="flex items-center gap-2 text-[11px] font-mono font-semibold text-[#16423C] uppercase tracking-widest">
+          <CheckCircle2 className="w-4 h-4 text-[#A67C37]" />
+          <span>Core Takeaways for Leaders</span>
         </div>
-        <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
+        <ul className="space-y-2.5 text-xs sm:text-sm text-[#14191F]">
           {post.keyTakeaways.map((t, i) => (
-            <li key={i} className="flex items-start gap-2">
-              <span className="font-mono font-bold text-[#4969E8] text-xs mt-0.5">0{i + 1}.</span>
+            <li key={i} className="flex items-start gap-2.5 leading-relaxed">
+              <span className="font-mono font-semibold text-[#A67C37] text-xs mt-0.5">0{i + 1}.</span>
               <span>{t}</span>
             </li>
           ))}
         </ul>
       </div>
 
-      {/* Article Body */}
-      <div className="prose prose-slate max-w-none space-y-6 text-sm sm:text-base text-slate-800 leading-relaxed font-normal">
+      {/* Prose */}
+      <div className="space-y-6 text-[15px] sm:text-base text-[#2D3540] leading-[1.8] font-normal">
         {post.body.map((paragraph, idx) => (
           <p key={idx}>{paragraph}</p>
         ))}
       </div>
 
-      {/* Author Footer Card */}
-      <div className="border-t border-[#E4E0D6] pt-8 mt-12 bg-white p-6 rounded-xl border flex flex-col sm:flex-row items-center justify-between gap-4">
+      {/* Author Card */}
+      <div className="border border-[#E5DFD3] mt-12 bg-white p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
         <div className="space-y-1 text-center sm:text-left">
-          <span className="text-sm font-bold text-[#172A46] block">
+          <span className="font-serif text-lg font-semibold text-[#14191F] block">
             {personalProfile.fullName}
           </span>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs font-mono text-[#6E7782]">
             {personalProfile.programme} · {personalProfile.batch} · SB5111
           </p>
         </div>
@@ -104,13 +103,13 @@ export default async function BlogPostPage({ params }: PageProps) {
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#172A46] hover:bg-[#4969E8] text-white text-xs font-semibold rounded-md transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#16423C] hover:bg-[#1E564E] text-[#FAF8F4] text-xs font-semibold rounded-full transition-colors"
           >
             <span>Contact Author</span>
           </Link>
           <Link
             href="/blog"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#F1EFEA] hover:bg-[#E4E0D6] text-[#172A46] text-xs font-semibold rounded-md transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#F3EFE6] hover:bg-[#E5DFD3] text-[#14191F] text-xs font-semibold rounded-full transition-colors"
           >
             <span>All Articles</span>
           </Link>
