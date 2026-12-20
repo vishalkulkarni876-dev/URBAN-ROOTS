@@ -777,26 +777,8 @@
           </div>
 
           <div class="prep-grid">
-            <div class="prep-screen">
-              <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:#A8BDB8;">
-                <span id="prepStatus">PREP Executive Introduction</span>
-                <span class="font-mono" style="color:var(--accent-gold-light);" id="prepTimer">00:00 / 01:00</span>
-              </div>
-              <div style="text-align:center;margin:auto 0;padding:1rem 0;">
-                <div id="prepBadge" style="display:inline-block;padding:0.25rem 0.75rem;border-radius:9999px;border:1px solid rgba(212,175,106,0.35);background:rgba(255,255,255,0.08);font-family:var(--font-mono);font-size:0.625rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-gold-light);margin-bottom:0.65rem;">Full PREP Walkthrough</div>
-                <p id="prepText" class="font-serif" style="font-style:italic;font-size:1.15rem;line-height:1.55;max-width:32rem;margin:0 auto;">&ldquo;I am VISHAL K K SAGAR, an MBA candidate focused on driving strategy through audience-centred leadership communication.&rdquo;</p>
-                <p class="font-mono" style="font-size:0.6875rem;color:#A8BDB8;margin-top:0.6rem;text-transform:uppercase;letter-spacing:0.08em;">VISHAL K K SAGAR · Semester 1 MBA</p>
-              </div>
-              <div>
-                <div class="prep-bar"><div class="prep-bar-fill" id="prepProgress"></div></div>
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <div style="display:flex;gap:0.5rem;">
-                    <button id="prepPlayBtn" style="padding:0.4rem 1rem;border-radius:9999px;background:var(--accent-gold-light);color:var(--bg-obsidian);font-size:0.75rem;font-weight:700;">Play Walkthrough</button>
-                    <button id="prepResetBtn" style="padding:0.4rem 0.85rem;border-radius:9999px;background:rgba(255,255,255,0.1);color:#fff;font-size:0.72rem;">Reset</button>
-                  </div>
-                  <span class="font-mono" style="font-size:0.6875rem;color:#A8BDB8;">135 WPM</span>
-                </div>
-              </div>
+            <div class="prep-screen" style="padding:0;overflow:hidden;">
+              <video id="prepVideoPlayer" src="public/videos/YouCut_20261220_221202464.mp4" controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:contain;background:#000;"></video>
             </div>
 
             <div style="display:flex;flex-direction:column;gap:0.6rem;">
@@ -2395,66 +2377,17 @@
     menuBtn.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
     mobileDrawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => mobileDrawer.classList.remove('open')));
 
-    // PREP Timer Studio
-    let prepSec = 0, prepPlaying = false, prepInterval = null;
-    const prepTimerEl = document.getElementById('prepTimer');
-    const prepProgressEl = document.getElementById('prepProgress');
-    const prepBadgeEl = document.getElementById('prepBadge');
-    const prepTextEl = document.getElementById('prepText');
-    const prepStatusEl = document.getElementById('prepStatus');
-    const prepPlayBtn = document.getElementById('prepPlayBtn');
-
-    function syncPrepUI(stepKey) {
-      document.querySelectorAll('.prep-step-btn').forEach((b) => b.classList.toggle('active', b.dataset.step === stepKey));
-      if (PREP_DATA[stepKey]) {
-        prepBadgeEl.textContent = PREP_DATA[stepKey].badge;
-        prepTextEl.innerHTML = '&ldquo;' + PREP_DATA[stepKey].text + '&rdquo;';
-      }
-      prepTimerEl.textContent = '00:' + String(prepSec).padStart(2, '0') + ' / 01:00';
-      prepProgressEl.style.width = ((prepSec / 60) * 100) + '%';
-    }
-
+    // PREP Video Player Sync
+    const prepVideo = document.getElementById('prepVideoPlayer');
     document.querySelectorAll('.prep-step-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        prepSec = Number(btn.dataset.sec || 0);
-        syncPrepUI(btn.dataset.step);
-      });
-    });
-
-    prepPlayBtn.addEventListener('click', () => {
-      if (prepPlaying) {
-        clearInterval(prepInterval);
-        prepPlaying = false;
-        prepPlayBtn.textContent = 'Resume';
-        prepStatusEl.textContent = 'Paused';
-        return;
-      }
-      if (prepSec >= 60) prepSec = 0;
-      prepPlaying = true;
-      prepPlayBtn.textContent = 'Pause';
-      prepStatusEl.textContent = 'Delivering 60-Second Pitch';
-      prepInterval = setInterval(() => {
-        prepSec += 1;
-        if (prepSec >= 60) {
-          clearInterval(prepInterval);
-          prepPlaying = false;
-          prepPlayBtn.textContent = 'Replay';
-          prepStatusEl.textContent = 'Completed';
-          syncPrepUI('P2');
-          return;
+        document.querySelectorAll('.prep-step-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (prepVideo) {
+          prepVideo.currentTime = Number(btn.dataset.sec || 0);
+          prepVideo.play().catch(() => {});
         }
-        const key = Object.keys(PREP_DATA).find((k) => prepSec >= PREP_DATA[k].start && prepSec < PREP_DATA[k].end) || 'P1';
-        syncPrepUI(key);
-      }, 1000);
-    });
-
-    document.getElementById('prepResetBtn').addEventListener('click', () => {
-      clearInterval(prepInterval);
-      prepPlaying = false;
-      prepSec = 0;
-      prepPlayBtn.textContent = 'Play Walkthrough';
-      prepStatusEl.textContent = 'PREP Executive Introduction';
-      syncPrepUI('P1');
+      });
     });
 
     // Semester Tabs
