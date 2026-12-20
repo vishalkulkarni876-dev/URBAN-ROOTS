@@ -32,11 +32,13 @@ export interface Assignment {
 export interface Artefact {
   id: string;
   title: string;
-  category: 'Framework' | 'Presentation' | 'Report' | 'Model' | 'Case Study';
+  category: 'Framework' | 'Presentation' | 'Report' | 'Model' | 'Case Study' | 'Website';
   description: string;
   format: string;
   previewImage?: string;
   linkUrl?: string;
+  secondaryLinkUrl?: string;
+  secondaryLinkLabel?: string;
 }
 
 export interface ClassroomActivity {
@@ -401,6 +403,16 @@ export const artefactsData: Artefact[] = [
     description: 'A scoring protocol to audit business emails and memos for conciseness, concrete data points, and courteous tone.',
     format: 'Interactive Diagnostic Sheet',
     linkUrl: '#',
+  },
+  {
+    id: 'art-5',
+    title: 'Urban Roots (Bengaluru)',
+    category: 'Website',
+    description: 'Live web project built and published to showcase Urban Roots—demonstrating digital presence, audience-centred structure, and clean web communication.',
+    format: 'Live Website',
+    linkUrl: 'https://urbanroots-blr.github.io/',
+    secondaryLinkUrl: 'https://www.linkedin.com/in/urban-roots-317228450/',
+    secondaryLinkLabel: 'LinkedIn',
   },
 ];
 

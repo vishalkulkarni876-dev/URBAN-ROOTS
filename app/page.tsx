@@ -299,6 +299,38 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
+
+            {/* Urban Roots Featured Website Banner */}
+            <div className="mt-8 pt-6 border-t border-white/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span className="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#D4AF6A] block">
+                  Featured Web Project · Urban Roots
+                </span>
+                <p className="text-xs sm:text-sm text-[#C7D5D1] mt-1">
+                  Explore the live Urban Roots website built as part of my digital portfolio &amp; venture work.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start sm:self-auto">
+                <a
+                  href="https://urbanroots-blr.github.io/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-[#D4AF6A] text-[#FAF8F4] hover:text-[#102522] border border-white/15 rounded-full text-xs font-semibold transition-colors"
+                >
+                  <span>Visit Urban Roots</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/urban-roots-317228450/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-[#D4AF6A] text-[#FAF8F4] hover:text-[#102522] border border-white/15 rounded-full text-xs font-semibold transition-colors"
+                >
+                  <span>Urban Roots LinkedIn</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -443,6 +475,38 @@ export default function HomePage() {
                 </article>
               ))}
             </div>
+
+            {/* Urban Roots Featured Website Banner */}
+            <div className="mt-8 pt-6 border-t border-white/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span className="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#D4AF6A] block">
+                  Featured Web Project · Urban Roots
+                </span>
+                <p className="text-xs sm:text-sm text-[#C7D5D1] mt-1">
+                  Explore the live Urban Roots website built as part of my digital portfolio &amp; venture work.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start sm:self-auto">
+                <a
+                  href="https://urbanroots-blr.github.io/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-[#D4AF6A] text-[#FAF8F4] hover:text-[#102522] border border-white/15 rounded-full text-xs font-semibold transition-colors"
+                >
+                  <span>Visit Urban Roots</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/urban-roots-317228450/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-[#D4AF6A] text-[#FAF8F4] hover:text-[#102522] border border-white/15 rounded-full text-xs font-semibold transition-colors"
+                >
+                  <span>Urban Roots LinkedIn</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -510,6 +574,38 @@ export default function HomePage() {
                   </div>
                 </Link>
               ))}
+            </div>
+
+            {/* Urban Roots Featured Website Banner */}
+            <div className="mt-8 pt-6 border-t border-white/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span className="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#D4AF6A] block">
+                  Featured Web Project · Urban Roots
+                </span>
+                <p className="text-xs sm:text-sm text-[#C7D5D1] mt-1">
+                  Explore the live Urban Roots website built as part of my digital portfolio &amp; venture work.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start sm:self-auto">
+                <a
+                  href="https://urbanroots-blr.github.io/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-[#D4AF6A] text-[#FAF8F4] hover:text-[#102522] border border-white/15 rounded-full text-xs font-semibold transition-colors"
+                >
+                  <span>Visit Urban Roots</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/urban-roots-317228450/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-[#D4AF6A] text-[#FAF8F4] hover:text-[#102522] border border-white/15 rounded-full text-xs font-semibold transition-colors"
+                >
+                  <span>Urban Roots LinkedIn</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
             </div>
           </div>
         </section>

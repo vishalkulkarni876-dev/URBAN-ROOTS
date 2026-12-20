@@ -7,6 +7,7 @@ import {
   Download,
   Sparkles,
   ArrowRight,
+  ExternalLink,
 } from 'lucide-react';
 import {
   courseOverviewSB5111,
@@ -282,9 +283,34 @@ export default function BusinessCommunicationPage() {
                 </p>
               </div>
 
-              <div className="mt-5 pt-3 border-t border-[#E5DFD3] flex items-center justify-between text-[11px]">
+              <div className="mt-5 pt-3 border-t border-[#E5DFD3] flex items-center justify-between gap-2 text-[11px]">
                 <span className="text-[#47505B] font-medium">{art.format}</span>
-                <span className="text-[#6E7782] font-mono">Archived</span>
+                {art.linkUrl && art.linkUrl !== '#' ? (
+                  <div className="flex items-center gap-3">
+                    <a
+                      href={art.linkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono font-semibold text-[#16423C] hover:text-[#A67C37] transition-colors"
+                    >
+                      <span>Visit Site</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                    {art.secondaryLinkUrl && (
+                      <a
+                        href={art.secondaryLinkUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-mono font-semibold text-[#A67C37] hover:text-[#16423C] transition-colors"
+                      >
+                        <span>{art.secondaryLinkLabel || 'Link'}</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                  </div>
+                ) : (
+                  <span className="text-[#6E7782] font-mono">Archived</span>
+                )}
               </div>
             </div>
           ))}
