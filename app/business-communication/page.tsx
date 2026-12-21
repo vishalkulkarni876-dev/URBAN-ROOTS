@@ -312,6 +312,67 @@ export default function BusinessCommunicationPage() {
             </a>
           </div>
         </div>
+
+        {/* Live Pitch & Classroom Showcase Photos */}
+        <div className="pt-4 border-t border-[#E5DFD3] space-y-4">
+          <div>
+            <span className="text-[11px] font-mono font-semibold text-[#A67C37] tracking-widest uppercase">
+              Venture Pitch Showcase
+            </span>
+            <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#14191F] mt-0.5">
+              Urban Roots — Live Classroom Presentation &amp; Faculty Review
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {[
+              {
+                src: '/images/urban-roots/pitch-market-share.jpg',
+                tag: 'Market Strategy',
+                title: 'Target Market Share Pitch',
+                caption: 'Presenting Urban Roots’ TAM/SAM/SOM sizing and 5-year Bengaluru kitchen penetration roadmap.',
+              },
+              {
+                src: '/images/urban-roots/pitch-cmo-vishal.jpg',
+                tag: 'CMO Leadership',
+                title: 'CMO · Growth & Retention Metrics',
+                caption: 'Presenting brand positioning, subscription conversion targets, and unit economics as Chief Marketing Officer.',
+              },
+              {
+                src: '/images/urban-roots/pitch-faculty-demo.jpg',
+                tag: 'Faculty Review',
+                title: 'Live Website Demo & Evaluation',
+                caption: 'Post-pitch faculty feedback and Q&A alongside the Urban Roots founding team and live web platform.',
+              },
+            ].map((photo) => (
+              <div
+                key={photo.src}
+                className="group bg-[#FAF8F4] border border-[#E5DFD3] rounded-2xl overflow-hidden hover:border-[#A67C37] hover:shadow-md transition-all flex flex-col justify-between"
+              >
+                <div className="relative aspect-video bg-[#F3EFE6] overflow-hidden">
+                  <Image
+                    src={photo.src}
+                    alt={photo.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 360px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 bg-[#102522]/90 border border-[#D4AF6A]/40 text-[#D4AF6A] text-[10px] font-mono font-semibold rounded-full">
+                    {photo.tag}
+                  </span>
+                </div>
+                <div className="p-4 space-y-1">
+                  <h4 className="font-serif text-base font-semibold text-[#14191F]">
+                    {photo.title}
+                  </h4>
+                  <p className="text-xs text-[#47505B] leading-relaxed">
+                    {photo.caption}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* 1. COURSE OVERVIEW & OBJECTIVES */}
