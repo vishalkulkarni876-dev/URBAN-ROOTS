@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { personalProfile } from '@/lib/portfolio-data';
 import { countWords, validateAboutMeWordCount } from '@/lib/rules';
-import heroPortraitImage from '@/src/assets/images/regenerated_image_1793020086810.jpg';
+import heroPortraitImage from '@/src/assets/images/executive-portrait.jpg';
 
 export const metadata = {
   title: 'About Me · VISHAL K K SAGAR MBA Portfolio',
@@ -50,7 +50,7 @@ export default function AboutPage() {
               alt="VISHAL K K SAGAR"
               fill
               sizes="(max-width: 768px) 100vw, 340px"
-              className="object-cover object-top scale-[1.06]"
+              className="object-cover object-top"
               priority
               referrerPolicy="no-referrer"
             />

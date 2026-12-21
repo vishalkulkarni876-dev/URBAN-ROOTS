@@ -17,7 +17,7 @@ import {
   blogPostsData,
 } from '@/lib/portfolio-data';
 import { countWords } from '@/lib/rules';
-import heroPortraitImage from '@/src/assets/images/regenerated_image_1793020086810.jpg';
+import heroPortraitImage from '@/src/assets/images/executive-portrait.jpg';
 
 export default function HomePage() {
   const { umbrellaMessage, pillars } = personalProfile;
@@ -111,7 +111,7 @@ export default function HomePage() {
                     alt="VISHAL K K SAGAR — MBA Candidate"
                     fill
                     sizes="(max-width: 768px) 100vw, 450px"
-                    className="object-cover object-top scale-[1.06]"
+                    className="object-cover object-top"
                     priority
                     referrerPolicy="no-referrer"
                   />
