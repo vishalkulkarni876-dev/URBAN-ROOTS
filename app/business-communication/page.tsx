@@ -138,6 +138,7 @@ export default function BusinessCommunicationPage() {
         <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center gap-2 text-[11px] font-mono">
           <span className="text-[#A8BDB8] mr-1">Jump to:</span>
           {[
+            { label: 'Project (Urban Roots)', href: '#project' },
             { label: 'Course Overview', href: '#overview' },
             { label: 'Five Modules', href: '#modules' },
             { label: 'Outcomes', href: '#outcomes' },
@@ -147,7 +148,6 @@ export default function BusinessCommunicationPage() {
             { label: 'Artefacts', href: '#artefacts' },
             { label: 'Activities & Power Words', href: '#activities' },
             { label: 'Key Learnings', href: '#learnings' },
-            { label: 'Project (Urban Roots)', href: '#project' },
           ].map((sec) => (
             <a
               key={sec.href}
@@ -159,6 +159,160 @@ export default function BusinessCommunicationPage() {
           ))}
         </div>
       </div>
+
+      {/* FEATURED PROJECT (Urban Roots Venture Showcase) */}
+      <section id="project" className="bg-white border border-[#E5DFD3] rounded-2xl p-6 sm:p-8 shadow-xs space-y-6 scroll-mt-28">
+        <div className="border-b border-[#E5DFD3] pb-4">
+          <span className="text-[11px] font-mono font-semibold text-[#A67C37] tracking-widest uppercase">
+            Featured Project · Venture &amp; Digital Presence
+          </span>
+          <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#14191F] mt-1">
+            Project — Urban Roots
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {/* Presentation */}
+          <div className="p-5 bg-[#FAF8F4] border border-[#E5DFD3] rounded-2xl flex flex-col justify-between space-y-4">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2 text-[11px] font-mono font-semibold text-[#A67C37] uppercase tracking-widest">
+                <FileText className="w-3.5 h-3.5" />
+                <span>Presentation</span>
+              </div>
+              <h3 className="font-serif text-xl font-semibold text-[#14191F]">
+                Company Report Presentation
+              </h3>
+              <p className="text-xs text-[#47505B] leading-relaxed">
+                Urban Roots company report slide deck covering strategy, positioning, and venture execution.
+              </p>
+            </div>
+            <a
+              href="https://claude.ai/artifact/PJ1skyQUiVJYNFjV4BCGgt#slide-3dd33bdac6c2"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#16423C] hover:bg-[#1E564E] text-[#FAF8F4] text-xs font-semibold rounded-full transition-colors"
+            >
+              <span>Open Presentation</span>
+              <ExternalLink className="w-3.5 h-3.5 text-[#D4AF6A]" />
+            </a>
+          </div>
+
+          {/* Website */}
+          <div className="p-5 bg-[#FAF8F4] border border-[#E5DFD3] rounded-2xl flex flex-col justify-between space-y-4">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2 text-[11px] font-mono font-semibold text-[#A67C37] uppercase tracking-widest">
+                <Globe className="w-3.5 h-3.5" />
+                <span>Website</span>
+              </div>
+              <h3 className="font-serif text-xl font-semibold text-[#14191F]">
+                Urban Roots (Bengaluru)
+              </h3>
+              <p className="text-xs text-[#47505B] leading-relaxed">
+                Live venture website demonstrating audience-centred digital communication and product positioning.
+              </p>
+            </div>
+            <a
+              href="https://urbanroots-blr.github.io/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#16423C] hover:bg-[#1E564E] text-[#FAF8F4] text-xs font-semibold rounded-full transition-colors"
+            >
+              <span>Visit Website</span>
+              <ExternalLink className="w-3.5 h-3.5 text-[#D4AF6A]" />
+            </a>
+          </div>
+
+          {/* Video (Link Only) */}
+          <div className="p-5 bg-[#FAF8F4] border border-[#E5DFD3] rounded-2xl flex flex-col justify-between space-y-4">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2 text-[11px] font-mono font-semibold text-[#A67C37] uppercase tracking-widest">
+                <Video className="w-3.5 h-3.5" />
+                <span>Video</span>
+              </div>
+              <h3 className="font-serif text-xl font-semibold text-[#14191F]">
+                Executive PREP Introduction
+              </h3>
+              <p className="text-xs text-[#47505B] leading-relaxed">
+                60-second structured personal introduction following the Point · Reason · Example · Point framework.
+              </p>
+            </div>
+            <a
+              href={personalProfile.prepVideoIntro.youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#16423C] hover:bg-[#1E564E] text-[#FAF8F4] text-xs font-semibold rounded-full transition-colors"
+            >
+              <span>Watch on YouTube</span>
+              <ExternalLink className="w-3.5 h-3.5 text-[#D4AF6A]" />
+            </a>
+          </div>
+
+          {/* Project LinkedIn */}
+          <div className="p-5 bg-[#FAF8F4] border border-[#E5DFD3] rounded-2xl flex flex-col justify-between space-y-4">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2 text-[11px] font-mono font-semibold text-[#A67C37] uppercase tracking-widest">
+                <Award className="w-3.5 h-3.5" />
+                <span>Venture Network</span>
+              </div>
+              <h3 className="font-serif text-xl font-semibold text-[#14191F]">
+                Urban Roots LinkedIn
+              </h3>
+              <p className="text-xs text-[#47505B] leading-relaxed">
+                Official LinkedIn presence for Urban Roots alongside my personal professional channels.
+              </p>
+            </div>
+            <a
+              href="https://www.linkedin.com/in/urban-roots-317228450/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white border border-[#E5DFD3] hover:border-[#A67C37] text-[#14191F] text-xs font-semibold rounded-full transition-colors"
+            >
+              <Linkedin className="w-3.5 h-3.5 text-[#16423C]" />
+              <span>Open Urban Roots LinkedIn</span>
+              <ExternalLink className="w-3 h-3 text-[#A67C37]" />
+            </a>
+          </div>
+        </div>
+
+        {/* Socials Row */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#E5DFD3]">
+          <div className="p-4 bg-[#FAF8F4] border border-[#E5DFD3] rounded-xl flex items-center justify-between gap-3">
+            <div>
+              <span className="text-[10px] font-mono font-semibold text-[#A67C37] uppercase tracking-widest block">
+                Urban Roots Instagram
+              </span>
+              <span className="text-xs font-medium text-[#14191F]">@urbanroots.blr</span>
+            </div>
+            <a
+              href="https://www.instagram.com/urbanroots.blr/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-[#E5DFD3] hover:border-[#A67C37] rounded-full text-xs font-semibold text-[#14191F] transition-colors"
+            >
+              <Instagram className="w-3.5 h-3.5 text-[#16423C]" />
+              <span>Open Instagram</span>
+            </a>
+          </div>
+
+          <div className="p-4 bg-[#FAF8F4] border border-[#E5DFD3] rounded-xl flex items-center justify-between gap-3">
+            <div>
+              <span className="text-[10px] font-mono font-semibold text-[#A67C37] uppercase tracking-widest block">
+                Personal LinkedIn
+              </span>
+              <span className="text-xs font-medium text-[#14191F]">{personalProfile.fullName}</span>
+            </div>
+            <a
+              href={personalProfile.linkedInUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-[#E5DFD3] hover:border-[#A67C37] rounded-full text-xs font-semibold text-[#14191F] transition-colors"
+            >
+              <Linkedin className="w-3.5 h-3.5 text-[#16423C]" />
+              <span>Open LinkedIn</span>
+            </a>
+          </div>
+        </div>
+      </section>
 
       {/* 1. COURSE OVERVIEW & OBJECTIVES */}
       <section id="overview" className="bg-white border border-[#E5DFD3] rounded-2xl p-6 sm:p-8 shadow-xs space-y-6 scroll-mt-28">
@@ -676,159 +830,6 @@ export default function BusinessCommunicationPage() {
         </div>
       </section>
 
-      {/* 11. PROJECT (Urban Roots Venture Showcase) */}
-      <section id="project" className="bg-white border border-[#E5DFD3] rounded-2xl p-6 sm:p-8 shadow-xs space-y-6 scroll-mt-28">
-        <div className="border-b border-[#E5DFD3] pb-4">
-          <span className="text-[11px] font-mono font-semibold text-[#A67C37] tracking-widest uppercase">
-            11 · Venture &amp; Digital Presence
-          </span>
-          <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#14191F] mt-1">
-            Project — Urban Roots
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {/* Presentation */}
-          <div className="p-5 bg-[#FAF8F4] border border-[#E5DFD3] rounded-2xl flex flex-col justify-between space-y-4">
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2 text-[11px] font-mono font-semibold text-[#A67C37] uppercase tracking-widest">
-                <FileText className="w-3.5 h-3.5" />
-                <span>Presentation</span>
-              </div>
-              <h3 className="font-serif text-xl font-semibold text-[#14191F]">
-                Company Report Presentation
-              </h3>
-              <p className="text-xs text-[#47505B] leading-relaxed">
-                Urban Roots company report slide deck covering strategy, positioning, and venture execution.
-              </p>
-            </div>
-            <a
-              href="https://claude.ai/artifact/PJ1skyQUiVJYNFjV4BCGgt#slide-3dd33bdac6c2"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#16423C] hover:bg-[#1E564E] text-[#FAF8F4] text-xs font-semibold rounded-full transition-colors"
-            >
-              <span>Open Presentation</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#D4AF6A]" />
-            </a>
-          </div>
-
-          {/* Website */}
-          <div className="p-5 bg-[#FAF8F4] border border-[#E5DFD3] rounded-2xl flex flex-col justify-between space-y-4">
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2 text-[11px] font-mono font-semibold text-[#A67C37] uppercase tracking-widest">
-                <Globe className="w-3.5 h-3.5" />
-                <span>Website</span>
-              </div>
-              <h3 className="font-serif text-xl font-semibold text-[#14191F]">
-                Urban Roots (Bengaluru)
-              </h3>
-              <p className="text-xs text-[#47505B] leading-relaxed">
-                Live venture website demonstrating audience-centred digital communication and product positioning.
-              </p>
-            </div>
-            <a
-              href="https://urbanroots-blr.github.io/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#16423C] hover:bg-[#1E564E] text-[#FAF8F4] text-xs font-semibold rounded-full transition-colors"
-            >
-              <span>Visit Website</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#D4AF6A]" />
-            </a>
-          </div>
-
-          {/* Video (Link Only) */}
-          <div className="p-5 bg-[#FAF8F4] border border-[#E5DFD3] rounded-2xl flex flex-col justify-between space-y-4">
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2 text-[11px] font-mono font-semibold text-[#A67C37] uppercase tracking-widest">
-                <Video className="w-3.5 h-3.5" />
-                <span>Video</span>
-              </div>
-              <h3 className="font-serif text-xl font-semibold text-[#14191F]">
-                Executive PREP Introduction
-              </h3>
-              <p className="text-xs text-[#47505B] leading-relaxed">
-                60-second structured personal introduction following the Point · Reason · Example · Point framework.
-              </p>
-            </div>
-            <a
-              href={personalProfile.prepVideoIntro.youtubeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#16423C] hover:bg-[#1E564E] text-[#FAF8F4] text-xs font-semibold rounded-full transition-colors"
-            >
-              <span>Watch on YouTube</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#D4AF6A]" />
-            </a>
-          </div>
-
-          {/* Project LinkedIn */}
-          <div className="p-5 bg-[#FAF8F4] border border-[#E5DFD3] rounded-2xl flex flex-col justify-between space-y-4">
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2 text-[11px] font-mono font-semibold text-[#A67C37] uppercase tracking-widest">
-                <Award className="w-3.5 h-3.5" />
-                <span>Venture Network</span>
-              </div>
-              <h3 className="font-serif text-xl font-semibold text-[#14191F]">
-                Urban Roots LinkedIn
-              </h3>
-              <p className="text-xs text-[#47505B] leading-relaxed">
-                Official LinkedIn presence for Urban Roots alongside my personal professional channels.
-              </p>
-            </div>
-            <a
-              href="https://www.linkedin.com/in/urban-roots-317228450/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white border border-[#E5DFD3] hover:border-[#A67C37] text-[#14191F] text-xs font-semibold rounded-full transition-colors"
-            >
-              <Linkedin className="w-3.5 h-3.5 text-[#16423C]" />
-              <span>Open Urban Roots LinkedIn</span>
-              <ExternalLink className="w-3 h-3 text-[#A67C37]" />
-            </a>
-          </div>
-        </div>
-
-        {/* Personal Socials Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#E5DFD3]">
-          <div className="p-4 bg-[#FAF8F4] border border-[#E5DFD3] rounded-xl flex items-center justify-between gap-3">
-            <div>
-              <span className="text-[10px] font-mono font-semibold text-[#A67C37] uppercase tracking-widest block">
-                Urban Roots Instagram
-              </span>
-              <span className="text-xs font-medium text-[#14191F]">@urbanroots.blr</span>
-            </div>
-            <a
-              href="https://www.instagram.com/urbanroots.blr/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-[#E5DFD3] hover:border-[#A67C37] rounded-full text-xs font-semibold text-[#14191F] transition-colors"
-            >
-              <Instagram className="w-3.5 h-3.5 text-[#16423C]" />
-              <span>Open Instagram</span>
-            </a>
-          </div>
-
-          <div className="p-4 bg-[#FAF8F4] border border-[#E5DFD3] rounded-xl flex items-center justify-between gap-3">
-            <div>
-              <span className="text-[10px] font-mono font-semibold text-[#A67C37] uppercase tracking-widest block">
-                Personal LinkedIn
-              </span>
-              <span className="text-xs font-medium text-[#14191F]">{personalProfile.fullName}</span>
-            </div>
-            <a
-              href={personalProfile.linkedInUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-[#E5DFD3] hover:border-[#A67C37] rounded-full text-xs font-semibold text-[#14191F] transition-colors"
-            >
-              <Linkedin className="w-3.5 h-3.5 text-[#16423C]" />
-              <span>Open LinkedIn</span>
-            </a>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
