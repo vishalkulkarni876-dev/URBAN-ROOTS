@@ -17,7 +17,6 @@ import {
   blogPostsData,
 } from '@/lib/portfolio-data';
 import { countWords } from '@/lib/rules';
-import { PrepVideoModal } from '@/components/PrepVideoModal';
 import heroPortraitImage from '@/src/assets/images/regenerated_image_1793020086810.jpg';
 
 export default function HomePage() {
@@ -233,11 +232,6 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-        </section>
-
-        {/* 60-Second PREP Studio */}
-        <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <PrepVideoModal />
         </section>
 
         {/* SB5111 Flagship Monograph Band */}
